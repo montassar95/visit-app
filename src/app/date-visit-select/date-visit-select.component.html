@@ -1,0 +1,85 @@
+<form [formGroup]="dateForm" class="form-modern" (ngSubmit)="onSubmit()">
+
+  <!-- ===== Ligne 1 : Sélection prison + type de visite ===== -->
+
+  <!-- ===== Ligne 2 : Informations personnelles ===== -->
+  <div class="form-row">
+    <div class="form-group">
+      <label>
+        <i class="material-icons icon-animate icon-prison">apartment</i> السجن
+      </label>
+      <select id="prison" name="prison" formControlName="prison" required>
+        <option *ngFor="let prison of prisons" [ngValue]="prison">{{ prison.name }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="nom">الاسم</label>
+      <input type="text" id="nom" formControlName="nom" placeholder="ادخل الاسم">
+    </div>
+    <div class="form-group">
+      <label for="prenom">اللقب</label>
+      <input type="text" id="prenom" formControlName="prenom" placeholder="ادخل اللقب">
+    </div>
+    <div class="form-group">
+      <label for="nomPere">اسم الأب</label>
+      <input type="text" id="nomPere" formControlName="nomPere" placeholder="ادخل اسم الأب">
+    </div>
+  </div>
+
+  <br>
+  <div class="form-row">
+
+    <!-- Sélection prison -->
+    
+
+    <!-- Type de visite -->
+    <div class="form-group visit-type-group">
+      <label>
+        <i class="material-icons icon-animate icon-move">swap_horiz</i> نوع الزيارة
+      </label>
+      <div class="radio-group">
+        <label class="badge-radio">
+          <input type="radio" formControlName="visitType" value="sansVisit" (change)="onVisitTypeChange($event)">
+ 
+
+
+            السجناء الذين ليس لديهم توقيت زيارة
+          <span class="badge warning-badge">!</span>
+        </label>
+        <label class="badge-radio">
+          <input type="radio" formControlName="visitType" value="avecVisit" (change)="onVisitTypeChange($event)">
+            السجناء الذين لديهم توقيت زيارة
+          <span class="badge success-badge">✔</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Jour et Heure (affichés seulement si "avecVisit") -->
+    <div class="form-group" *ngIf="dateForm.get('visitType')?.value === 'avecVisit'">
+      <label for="day">اليوم</label>
+      <select id="day" formControlName="day">
+        <option value="">اختر اليوم</option>
+        <option value="الإثنين">الإثنين</option>
+        <option value="الثلاثاء">الثلاثاء</option>
+        <option value="الأربعاء">الأربعاء</option>
+        <option value="الخميس">الخميس</option>
+        <option value="الجمعة">الجمعة</option>
+      </select>
+    </div>
+
+    <div class="form-group" *ngIf="dateForm.get('visitType')?.value === 'avecVisit'">
+      <label for="time">توقيت</label>
+      <input type="time" id="time" formControlName="time">
+    </div>
+
+  </div>
+
+
+  <!-- ===== Bouton rechercher ===== -->
+  <div class="form-actions">
+    <button type="submit" [disabled]="dateForm.invalid">
+      <i class="material-icons icon-submit">search</i> بحث
+    </button>
+  </div>
+
+</form>

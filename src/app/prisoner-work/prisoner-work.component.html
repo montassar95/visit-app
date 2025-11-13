@@ -1,0 +1,93 @@
+<app-prisoner-info [prisonerForm]="prisonerForm" [photo]="photo"></app-prisoner-info>
+
+<!-- Formulaire du travail quotidien -->
+<!-- Formulaire du travail quotidien -->
+<div class="gestion-section" dir="rtl">
+    <div class="title-header">
+        <h3>التشغيل اليومي للسجناء</h3>
+        <button type="button" class="btn btn-warning refresh-btn" (click)="resetForm()">
+            <span class="material-icons">refresh</span>
+        </button>
+    </div>
+
+    <div class="form-background">
+        <form [formGroup]="workForm" (ngSubmit)="addWork()">
+            <div class="form-row">
+                <!-- Exemption -->
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" formControlName="exemption" /> إعفاء
+                    </label>
+                </div>
+                <!-- Type de travail ou Type d'exemption -->
+                <div class="form-group" *ngIf="!workForm.get('exemption')?.value">
+                    <label for="typeWork">نوع التشغيل</label>
+                    <select id="typeWork" formControlName="typeWork">
+                        <option value="" disabled selected>إختر نوع التشغيل</option>
+                        <option *ngFor="let t of typesWork" [value]="t">{{ t }}</option>
+                    </select>
+                </div>
+
+                <div class="form-group" *ngIf="workForm.get('exemption')?.value">
+                    <label for="typeExemption">نوع الإعفاء</label>
+                    <select id="typeExemption" formControlName="typeExemption">
+                        <option value="" disabled selected>إختر نوع الإعفاء</option>
+                        <option *ngFor="let t of typesExemption" [value]="t">{{ t }}</option>
+                    </select>
+                </div>
+
+
+                <!-- Date du travail -->
+                <div class="form-group">
+                    <label for="workDate">تاريخ </label>
+                    <input type="date" id="workDate" formControlName="workDate" />
+                </div>
+
+
+            </div>
+
+            <!-- Boutons sous les champs -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success" *ngIf="!editMode" [disabled]="workForm.invalid">
+                    إضافة
+                </button>
+                <button type="button" class="btn btn-primary" *ngIf="editMode" (click)="addWork()"
+                    [disabled]="workForm.invalid">
+                    تحديث
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="resetForm()">إلغاء</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Tableau des travaux quotidiens -->
+<div class="affiche-table" dir="rtl">
+    <table>
+        <thead>
+            <tr>
+                <th>نوع التشغيل</th>
+                <th>تاريخ التشغيل</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let w of dailyWorks; let i = index" [ngClass]="{ 'exemption-row': w.exemption }">
+                <td>{{ w.typeWork ? w.typeWork : w.typeExemption }}</td>
+                <td>{{ w.workDate }}</td>
+                <td>
+                <span *ngIf="w.exemption" class="exemption-text">إعفاء</span>
+                <span *ngIf="!w.exemption" class="work-text">عامل</span>
+                </td>
+                <td>
+                    <button class="btn btn-warning btn-sm" (click)="editWork(i)">تعديل</button>
+                    <button class="btn btn-danger btn-sm" (click)="deleteWork(i)">حذف</button>
+                </td>
+            </tr>
+            <tr *ngIf="dailyWorks.length === 0">
+                <td colspan="4" style="text-align:center">لا توجد عمليات تشغيل</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,102 @@
+<app-prisoner-info [prisonerForm]="prisonerForm" [photo]="photo"></app-prisoner-info>
+
+<div class="gestion-section" dir="rtl">
+
+    <mat-tab-group mat-align-tabs="center" class="modern-tab-group">
+        <!-- ====== Onglet 1 : Gestion des visiteurs ====== -->
+        <mat-tab label="إدارة الأقارب">
+            <div class="form-background">
+
+                <div class="title-header">
+                    <h3>إعلام الأقارب</h3>
+                   
+                </div>
+
+                <form [formGroup]="visitorForm" (ngSubmit)="saveVisitor()">
+                    <div class="form-row">
+                        <div class="form-group" *ngFor="let field of [
+                { id:'firstName', label:'الإسم' },
+                { id:'fatherName', label:'إسم الأب' },
+                { id:'grandFatherName', label:'إسم الجد' },
+                { id:'lastName', label:'اللقب' }
+              ]">
+                            <label [for]="field.id">{{field.label}}</label>
+                            <input type="text" [id]="field.id" [formControlName]="field.id"
+                                placeholder="{{field.label}}">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="text" id="phone" formControlName="phone" placeholder="مثال: 22 333 444">
+                        </div>
+                        <div class="form-group">
+                            <label for="relationship">صلة القرابة</label>
+                            <select id="relationship" formControlName="relationship">
+                                <option value="" disabled>إختر</option>
+                                <option *ngFor="let rel of relationshipList" [value]="rel">{{ rel }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success" *ngIf="editingIndex === null">إضافة قريب</button>
+                        <button type="button" class="btn btn-primary" *ngIf="editingIndex !== null"
+                            (click)="updateVisitor()">تعديل الزائر</button>
+                        <button type="button" class="btn btn-secondary" (click)="resetForm()">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Table visiteurs -->
+            <div class="affiche-table" *ngIf="visitors.length > 0; else noVisitors">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم</th>
+                            <th>الإسم</th>
+                            <th>إسم الأب</th>
+                            <th>إسم الجد</th>
+                            <th>اللقب</th>
+                            <th>رقم الهاتف</th>
+                            <th>صلة القرابة</th>
+                            <th>إجراءات</th>
+                          
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let v of visitors; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ v.firstName }}</td>
+                            <td>{{ v.fatherName }}</td>
+                            <td>{{ v.grandFatherName }}</td>
+                            <td>{{ v.lastName }}</td>
+                            <td>{{ v.phone }}</td>
+                            <td>{{ v.relationship }}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" (click)="editVisitor(i)">تعديل</button>
+                                <button class="btn btn-danger btn-sm" (click)="deleteVisitor(i)">حذف</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <ng-template #noVisitors>
+                <div class="empty-state">لا توجد زوار مضافة</div>
+            </ng-template>
+        </mat-tab>
+
+        <!-- ====== Onglet 2 : Historique des SMS ====== -->
+        <mat-tab label="سجل الإرساليات">
+            <app-prisoner-sms-history [idPrisoner]="idPrisoner"></app-prisoner-sms-history>
+        </mat-tab>
+
+    </mat-tab-group>
+
+    <!-- Boutons principaux -->
+    <div class="dialog-actions">
+        <button mat-raised-button color="primary" (click)="exit()">خروج</button>
+    </div>
+</div>

@@ -1,1 +1,260 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@import '~@angular/material/theming';
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat-core();
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$visit-app-primary: mat-palette($mat-indigo);
+$visit-app-accent: mat-palette($mat-pink, A200, A100, A400);
+
+// The warn palette is optional (defaults to red).
+$visit-app-warn: mat-palette($mat-red);
+
+// Create the theme object (a Sass map containing all of the palettes).
+$visit-app-theme: mat-light-theme($visit-app-primary, $visit-app-accent, $visit-app-warn);
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include angular-material-theme($visit-app-theme);
+
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0;     font-family: "Tajawal", sans-serif; }
+
+
+/* ==================== Boutons modernes ==================== */
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* مسافة بين النص والأيقونة */
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+/* Success (إضافة / حفظ) */
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #34ce57);
+    color: #fff;
+
+    &:hover {
+        background: linear-gradient(135deg, #218838, #28a745);
+    }
+}
+
+/* Warning (تعديل) */
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #ffcd39);
+    color: #212529;
+
+    &:hover {
+        background: linear-gradient(135deg, #e0a800, #ffc107);
+    }
+}
+
+/* Danger (حذف) */
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #e55353);
+    color: #fff;
+
+    &:hover {
+        background: linear-gradient(135deg, #c82333, #dc3545);
+    }
+}
+
+/* Primary (إجراءات عامة) */
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #339af0);
+    color: #fff;
+
+    &:hover {
+        background: linear-gradient(135deg, #0069d9, #007bff);
+    }
+}
+
+/* أيقونات داخل الأزرار */
+.material-icons {
+    font-size: 20px;
+}
+
+.affiche-table td button {
+    margin: 0 5px;
+    /* espace horizontal entre les boutons */
+}
+
+button.btn-warning .material-icons {
+    font-size: 28px;
+    /* augmenter ici selon la taille souhaitée */
+    vertical-align: middle;
+}
+
+ 
+
+.title-header {
+    display: flex;
+    align-items: center;
+    /* aligne verticalement le titre et le bouton */
+    gap: 10px;
+    /* espace entre le titre et le bouton */
+    margin-bottom: 15px;
+    /* optionnel, pour l’espacement avec le formulaire */
+}
+
+.title-header h3 {
+    margin: 0;
+    /* supprime le margin par défaut du h3 */
+}
+
+.refresh-btn {
+    height: 36px;
+    width: 36px;
+    font-size: 20px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* begin  tilte  CSS file */
+/* Wrapper centré avec marge en haut */
+.title-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    /* marge en haut */
+    padding: 15px 30px;
+    background-color: #f0f2f5;
+    /* fond clair style Facebook */
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Texte principal */
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1877f2;
+    /* bleu Facebook */
+    white-space: nowrap;
+}
+
+/* Badge */
+.badge {
+    background-color: #ff9800;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-left: 10px;
+}
+
+/* end tilte  CSS file */
+
+/* === Mat-Tabs modern === */
+.modern-tab-group {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    padding: 15px;
+}
+
+.mat-tab-label {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+
+/* Spinner overlay */
+// .loading-overlay {
+//     position: fixed;
+//     top: 0;
+//     left: 0;
+//     width: 100%;
+//     height: 100%;
+//     background: rgba(255, 255, 255, 0.8);
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     z-index: 9999;
+//     animation: fadeInOverlay 0.3s ease forwards;
+// }
+
+// @keyframes fadeInOverlay {
+//     0% {
+//         opacity: 0;
+//     }
+
+//     100% {
+//         opacity: 1;
+//     }
+// }
+
+// /* Spinner circle */
+// .spinner {
+//     border: 8px solid #f3f3f3;
+//     border-top: 8px solid #1976d2;
+//     border-radius: 50%;
+//     width: 60px;
+//     height: 60px;
+//     animation: spin 1s linear infinite;
+// }
+
+// @keyframes spin {
+//     0% {
+//         transform: rotate(0deg);
+//     }
+
+//     100% {
+//         transform: rotate(360deg);
+//     }
+// }

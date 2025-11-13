@@ -1,0 +1,121 @@
+<!-- Spinner pendant chargement -->
+<div *ngIf="isLoading" class="loading-overlay">
+    <div class="spinner"></div>
+</div>
+
+<!-- Contenu visiteurs -->
+<div *ngIf="!isLoading" class="visitor-container">
+    <!-- ton code visitor-card ici -->
+</div>
+
+
+<app-prisoner-info [prisonerForm]="prisonerForm" [photo]="photo"></app-prisoner-info>
+
+
+
+
+<div class="gestion-section" dir="rtl">
+
+    <mat-tab-group mat-align-tabs="center" class="modern-tab-group">
+        <!-- ====== Onglet 1 : Gestion des visiteurs ====== -->
+        <mat-tab label="إدارة مواعيد الزيارة ">
+            <form dir="rtl" [formGroup]="visitorForm" (ngSubmit)="saveVisitorData()" class="visitor-form">
+
+
+
+
+                <!-- Horaire visite -->
+                <div *ngIf="type != 1 && type != 2" class="form-group visit-time">
+                    <label>توقيت الزيارة:</label>
+                    <ng-container *ngIf="day.value && time.value; else notExist">
+                        <span class="info-value success">
+                            كل يوم {{ day.value }} على الساعة {{ time.value }}
+                            في مركز {{ centre.value }}، قاعة {{ salle.value }}
+                        </span>
+                    </ng-container>
+                    <ng-template #notExist>
+                        <span class="info-value danger">لا يوجد</span>
+                    </ng-template>
+                    <img *ngIf="prison.codePrison && type != 25" src="assets/calendar.png" class="calendar-icon"
+                        (click)="openCalendarPopup()">
+                </div>
+
+                <hr>
+                <h2>الزوار</h2>
+
+                <button *ngIf="codeResidance.value" type="button"
+                    (click)="searchVisitorsByAmen(codeGouvernorat, codePrison, codeResidance)"
+                    class="btn btn-primary">البحث عن
+                    زوار</button>
+
+                <div *ngIf="isLoading" class="loading"><mat-spinner></mat-spinner></div>
+                <p *ngIf="hasError" class="error-msg">هناك خطأ من الخادم! لايمكن إظهار النتائج</p>
+
+                <div *ngIf="!isLoading && !hasError && codeResidance.value">
+                    <ul *ngIf="!isEmptyListAmen; else noVisitors" class="visitor-list">
+                        <li *ngFor="let visitor of visitors">
+                            {{ visitor.idVisitor }} - {{ visitor.firstName }} - {{ visitor.relationship }}
+                        </li>
+                    </ul>
+
+                    <ng-template #noVisitors>
+                        <p class="empty-msg">لا يوجد له زوار بتطبيقة أمان</p>
+                    </ng-template>
+                </div>
+
+                <!-- Ajout visiteurs -->
+                <div formArrayName="visitorsDto">
+                    <div *ngFor="let visitor of visitorsDto.controls; let i = index" [formGroupName]="i"
+                        class="visitor-card">
+
+                        <!-- Nom complet -->
+                        <div class="row row-names">
+                            <input type="text" formControlName="firstName" placeholder="الإسم" class="visitor-input">
+                            <input type="text" formControlName="fatherName" placeholder="إسم الأب"
+                                class="visitor-input">
+                            <input type="text" formControlName="grandFatherName" placeholder="إسم الجد"
+                                class="visitor-input">
+                            <input type="text" formControlName="lastName" placeholder="اللقب" class="visitor-input">
+                        </div>
+
+                        <!-- Relation + téléphone -->
+                        <div class="row row-contact">
+                            <select formControlName="relationship" class="visitor-input">
+                                <option value="" disabled selected>صلة القرابة</option>
+                                <option *ngFor="let rel of relationshipList" [value]="rel">{{ rel }}</option>
+                            </select>
+                            <input type="text" formControlName="phone" placeholder="رقم الهاتف" class="visitor-input">
+                        </div>
+
+                        <!-- Bouton supprimer -->
+                        <div class="row-actions"  >  <!--  *ngIf="type != 25"  -->
+                            <button type="button" (click)="removeVisitor(i)" class="btn btn-danger"> حذف</button>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Boutons actions -->
+                <div  class="form-actions"> <!--  *ngIf="type != 25"  -->
+                    <button *ngIf="codeResidance.value" type="button" (click)="addVisitor()"
+                       class="btn btn-primary">إضافة زائر</button> <!-- [disabled]="visitorsDto.value.length >= 2" -->
+                    <button type="submit" class="btn btn-success" [disabled]="visitorForm.invalid">تسجيل</button>
+                </div>
+               
+
+            </form>
+        </mat-tab>
+
+        <!-- ====== Onglet 2 : Historique des SMS ====== -->
+        <mat-tab label="سجل الإرساليات">
+            <app-prisoner-sms-history [idPrisoner]="idPrisoner"></app-prisoner-sms-history>
+        </mat-tab>
+
+    </mat-tab-group>
+
+    <!-- Boutons principaux -->
+    <div class="dialog-actions">
+        <button mat-raised-button color="primary" (click)="exit()">خروج</button>
+    </div>
+</div>

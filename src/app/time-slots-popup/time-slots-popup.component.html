@@ -1,0 +1,22 @@
+<!-- time-slots-popup.component.html -->
+<div class="popup-container" dir="rtl">
+    <h2>عدد الزوار يوم {{ dayName }} حسب التوقيت</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align: right;">توقيت الزيارة</th>
+          <th style="text-align: right;">عدد الزوار</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let slot of timeSlots; let i = index">
+          <td style="text-align: right;">{{ slot }}</td>
+          <td style="text-align: right;" *ngIf="visitCounts[i] !== 0">
+            {{ visitCounts[i] }}
+          </td>
+          <td style="text-align: right;" *ngIf="visitCounts[i] == 0"></td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+  

@@ -1,0 +1,176 @@
+<div class="prisoner-info-container" dir="rtl">
+
+    <!-- Loader -->
+    <div *ngIf="isLoading" class="loader-container">
+        <div class="spinner"></div>
+        <div class="loader-text">جاري التحميل...</div>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="hasError" class="status-msg error">
+        هناك خطأ من الخادم! لا يمكن إظهار النتائج
+    </div>
+
+    <!-- Info Card -->
+    <div *ngIf="prisonerForm && !isLoading && !hasError" class="info-card">
+
+        <!-- Photo -->
+        <div class="column photo-column">
+            <div class="photo-wrapper">
+                <img [src]="photo || 'assets/cameraa.png'" class="profile-photo" />
+                <span class="badge status" [ngClass]="prisonerForm.value.etat==='A' ? 'red' : 'green'">
+                    <span class="material-icons">
+                        {{ prisonerForm.value.etat === 'A' ? 'gavel' : 'verified' }}
+                    </span>
+                    {{ prisonerForm.value.etat === 'A' ? 'موقوف' : 'محكوم' }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Informations personnelles -->
+        <div class="column personal-column">
+            <h3 class="section-title"><span class="material-icons">person</span> المعلومات الشخصية</h3>
+
+            <div class="info-row">
+                <span class="label">عدد المذكرة :</span>
+                <span class="value">{{ prisonerForm.value.idPrisoner }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">الإسم :</span>
+                <span class="value">
+                    {{ prisonerForm.value.firstName }} بن {{ prisonerForm.value.fatherName }}
+                    <span *ngIf="prisonerForm.value.grandFatherName"> بن {{ prisonerForm.value.grandFatherName }}</span>
+                    <span *ngIf="prisonerForm.value.lastName"> {{ prisonerForm.value.lastName }}</span>
+                </span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.motherName || prisonerForm.value.maternalGrandmotherName">
+                <span class="label">الأم / جدة الأم :</span>
+                <span class="value">{{ prisonerForm.value.motherName }} {{ prisonerForm.value.maternalGrandmotherName
+                    }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.birthDate">
+                <span class="label">تاريخ الولادة :</span>
+                <span class="value">{{ prisonerForm.value.birthDate | date:'yyyy/MM/dd' }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.adresse">
+                <span class="label">العنوان :</span>
+                <span class="value">{{ prisonerForm.value.adresse }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.partenaire">
+                <span class="label">اسم الزوج(ة) :</span>
+                <span class="value">{{ prisonerForm.value.partenaire }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.nombreEnfant">
+                <span class="label">عدد الأبناء :</span>
+                <span class="value">{{ prisonerForm.value.nombreEnfant }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.profession">
+                <span class="label">المهنة :</span>
+                <span class="value">{{ prisonerForm.value.profession }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.niveauCulturel">
+                <span class="label">المستوى الثقافي :</span>
+                <span class="value">{{ prisonerForm.value.niveauCulturel }}</span>
+            </div>
+        </div>
+
+        <!-- Situation pénale -->
+        <div class="column penal-column">
+            <h3 class="section-title"><span class="material-icons">gavel</span> الوضعية الجزائية</h3>
+
+            <div class="info-row" *ngIf="prisonerForm.value.numDetention">
+                <span class="label">عدد الإيقافات :</span>
+                <span class="value blue">{{ prisonerForm.value.numDetention }}</span>
+            </div>
+
+            <div class="info-row" *ngIf="prisonerForm.value.codeResidance">
+                <span class="label">عدد الإيقاف :</span>
+                <span class="value success">{{ prisonerForm.value.anneeResidance +' - '+prisonerForm.value.codeResidance
+                    }}</span>
+            </div>
+
+            <!-- Badges affaires -->
+            <div class="badge-row"
+                *ngIf="prisonerForm.value.numAffaire || prisonerForm.value.typeAffaire || prisonerForm.value.tribunal">
+                <span class="badge case-badge" *ngIf="prisonerForm.value.numAffaire">
+                    <span class="material-icons">description</span>
+                    رقم القضية: {{ prisonerForm.value.numAffaire }}
+                </span>
+                <span class="badge court-badge" *ngIf="prisonerForm.value.tribunal">
+                    <span class="material-icons">account_balance</span>
+                    المحكمة: {{ prisonerForm.value.tribunal }}
+                </span>
+                <span class="badge type-case-badge" *ngIf="prisonerForm.value.typeAffaire">
+                    <span class="material-icons">gavel</span>
+                    نوع القضية: {{ prisonerForm.value.typeAffaire }}
+                </span>
+               
+            </div>
+
+            <!-- Accusations badges -->
+            <div class="badge-row" *ngIf="prisonerForm.value.accusation">
+                <span class="badge accusation-badge" *ngFor="let acc of prisonerForm.value.accusation.split(',')">
+                    <span class="material-icons">report</span>
+                    {{ acc }}
+                </span>
+            </div>
+
+            <div class="info-row" *ngIf="prisonerForm.value.totaleJugement">
+                <span class="label">الحكم :</span>
+                <span class="value">{{ prisonerForm.value.totaleJugement }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.typeJugement">
+                <span class="label">نوع الحكم :</span>
+                <span class="value">{{ prisonerForm.value.typeJugement }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.dateDebutPunition || prisonerForm.value.dateFinPunition">
+                <span class="label">مدة العقوبة :</span>
+                <span class="value">
+                    {{ prisonerForm.value.dateDebutPunition | date:'yyyy/MM/dd' }} -
+                    {{ prisonerForm.value.dateFinPunition | date:'yyyy/MM/dd' }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Informations prison -->
+        <div class="column prison-column">
+            <h3 class="section-title"><span class="material-icons">apartment</span> معلومات السجن</h3>
+
+            <div class="info-row" *ngIf="prisonerForm.value.namePrison">
+                <span class="label">السجن :</span>
+                <span class="value">{{ prisonerForm.value.namePrison }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.room">
+                <span class="label">مقيم بـ :</span>
+                <span class="value purple">{{ prisonerForm.value.room }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.numeroPecule">
+                <span class="label">القنوة :</span>
+                <span class="value purple">{{ prisonerForm.value.numeroPecule + ' ' + prisonerForm.value.anneePecule
+            + '    ************  ' +   prisonerForm.value.anneePecule?.substring(3) + '' + prisonerForm.value.numeroPecule  }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.day && prisonerForm.value.time">
+                <span class="label">توقيت زيارة :</span>
+                <span class="value purple">{{ prisonerForm.value.day + ' ' + prisonerForm.value.time }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.centre && prisonerForm.value.salle">
+                <span class="label">قاعة زيارة :</span>
+                <span class="value purple">{{ (prisonerForm.value.centre ? 'المركز: ' + prisonerForm.value.centre : '')
+                    + (prisonerForm.value.salle ? ' | القاعة: ' + prisonerForm.value.salle : '') }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.soldeExistant">
+                <span class="label">الرصيد الحالي :</span>
+                <span class="value purple">{{ formatSolde() }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.identifiantRibPoste">
+                <span class="label">الحساب البريدي :</span>
+                <span class="value purple">{{ prisonerForm.value.identifiantRibPoste }}</span>
+            </div>
+            <div class="info-row" *ngIf="prisonerForm.value.identifianttaxiphone">
+                <span class="label">معرّف التاكسي فون :</span>
+                <span class="value purple">{{ prisonerForm.value.identifianttaxiphone }}</span>
+            </div>
+        </div>
+
+    </div>
+</div>

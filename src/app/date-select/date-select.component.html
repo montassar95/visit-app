@@ -1,0 +1,44 @@
+<form [formGroup]="dateForm" class="date-form">
+  <!-- Sélection de la prison -->
+  <div class="form-group">
+    <label for="prison">السجن</label>
+    <select id="prison" formControlName="prison" required>
+      <option *ngFor="let prison of prisons" [ngValue]="prison">{{ prison.name }}</option>
+    </select>
+  </div>
+
+  <!-- Informations personnelles dans une ligne -->
+  <div class="form-group-row" *ngIf="type != 2">
+    <div class="form-group">
+      <label for="nom">الاسم</label>
+      <input type="text" id="nom" formControlName="nom" placeholder="ادخل الاسم">
+    </div>
+    <div class="form-group">
+      <label for="nomPere">اسم الأب</label>
+      <input type="text" id="nomPere" formControlName="nomPere" placeholder="ادخل اسم الأب">
+    </div>
+    <div class="form-group">
+      <label for="prenom">اللقب</label>
+      <input type="text" id="prenom" formControlName="prenom" placeholder="ادخل اللقب">
+    </div>
+  </div>
+
+ 
+
+  <!-- Sélection des dates -->
+  <div *ngIf="type != 3" class="form-group-row">
+    <div class="form-group">
+      <label for="from">من تاريخ</label>
+      <input type="date" id="from" formControlName="from">
+    </div>
+    <div class="form-group">
+      <label for="to">إلى تاريخ</label>
+      <input type="date" id="to" formControlName="to">
+    </div>
+  </div>
+
+  <!-- Bouton rechercher -->
+  <div class="form-actions">
+    <button type="submit" (click)="onSubmit()" [disabled]="dateForm.invalid">بحث</button>
+  </div>
+</form>

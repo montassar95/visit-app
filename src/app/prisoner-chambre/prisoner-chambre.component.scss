@@ -1,0 +1,109 @@
+.main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+    background-color: #f4f6f9;
+    border-radius: 10px;
+}
+
+/* 🔹 disposition horizontale des 3 premières sections */
+.row-sections {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* chaque section dans la ligne */
+.section.small {
+    flex: 1;
+    min-width: 20%;
+}
+
+.section {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+}
+/* Définir un scroll pour chaque section de liste */
+.section ul {
+    max-height: 300px;
+    /* hauteur approximative pour ~10 lignes */
+    overflow-y: auto;
+    padding-right: 5px;
+    /* espace pour scrollbar */
+}
+
+/* Optionnel : style scrollbar pour mieux voir */
+.section ul::-webkit-scrollbar {
+    width: 8px;
+}
+
+.section ul::-webkit-scrollbar-thumb {
+    background-color: #999;
+    border-radius: 4px;
+}
+
+.section ul::-webkit-scrollbar-thumb:hover {
+    background-color: #666;
+}
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.input-group select {
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+}
+
+input {
+    flex: 1;
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+}
+
+button {
+    background-color: #3f51b5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+button.delete {
+    background-color: crimson;
+    padding: 3px 8px;
+    font-weight: bold;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 6px;
+    background-color: #eef2f7;
+    margin-bottom: 4px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li.active {
+    background-color: #c7dbff;
+    font-weight: bold;
+}
+
+.message {
+    color: green;
+    font-weight: bold;
+}

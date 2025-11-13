@@ -1,0 +1,279 @@
+/* ==================== Formulaire wrapper ==================== */
+.form-background {
+    background: #f9fafb;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    margin-bottom: 20px;
+}
+
+/* ==================== Section générale ==================== */
+.gestion-section {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 20px 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+}
+
+.title-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.title-header h3 {
+    font-size: 24px;
+    color: #007bff;
+    margin: 0;
+}
+
+.refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 18px;
+    padding: 8px 15px;
+}
+
+.refresh-btn .material-icons.spin {
+    animation: spin 1s linear infinite;
+}
+
+/* ==================== Form row ==================== */
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+    margin-right: 10px;
+    margin-bottom: 0;
+    width: 120px;
+    text-align: right;
+}
+
+.form-group select,
+.form-group input[type="date"],
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: all 0.25s;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* ==================== Checkbox ==================== */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+/* ==================== Boutons ==================== */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.btn-success {
+    background: #28a745;
+    color: #fff;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #218838;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #0069d9;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #5a6268;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #333;
+}
+
+.btn-warning:hover:not(:disabled) {
+    background: #e0a800;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #c82333;
+}
+
+/* ==================== Messages d'erreur ==================== */
+.error-msg {
+    color: #f44336;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+    animation: shake 0.5s;
+}
+
+/* ==================== Tableau ==================== */
+.affiche-table {
+    max-width: 100%;
+    margin: 20px auto;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    max-height: 400px;
+}
+
+.affiche-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.affiche-table th,
+.affiche-table td {
+    padding: 10px;
+    text-align: center;
+    font-size: 18px;
+    border: 1px solid #ddd;
+}
+
+.affiche-table th {
+    background-color: #3f9afb;
+    color: #fff;
+    font-weight: bold;
+}
+
+.affiche-table td .btn {
+    padding: 5px 12px;
+    font-size: 16px;
+}
+.exemption-row {
+    background-color: #ffebeb;
+    /* rouge clair */
+}
+
+.exemption-text {
+    color: red;
+    font-weight: bold;
+}
+.exemption-text {
+    color: red;
+    font-weight: bold;
+}
+
+.work-text {
+    color: green;
+    font-weight: bold;
+}
+/* ==================== Animations ==================== */
+@keyframes pulse-text {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.8);
+        opacity: 0.5;
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== Responsive ==================== */
+@media screen and (max-width: 1024px) {
+    .form-row {
+        flex-direction: column;
+    }
+
+    .affiche-table table {
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

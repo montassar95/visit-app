@@ -1,0 +1,68 @@
+<br><br><br><br>
+
+<h1>برمجة وقت الإرسال</h1>
+<form [formGroup]="smsPlanificationForm" (ngSubmit)="onSubmit()">
+    <div class="prison-input">
+        <label for="typeOfMsg">نوع الإرسال</label>
+        <select id="typeOfMsg" name="typeOfMsg" formControlName="typeOfMsg" required>
+          <option value="Entrant" style="font-size: 20px;">الإعلام بالإيداع</option>
+          <option value="Mutation" style="font-size: 20px;">الإعلام بنقلة</option>
+          <option value="Visit" style="font-size: 20px;">الإعلام بزيارة</option>
+          <option value="Liberation" style="font-size: 20px;">الإعلام بسراح</option>
+        </select>
+      </div>
+
+      <div class="prison-input">
+        <label for="activated">التفعيل</label>
+        <mat-slide-toggle id="activated" name="activated" formControlName="activated" [checked]="activated.value">
+        </mat-slide-toggle>
+      </div>
+    
+      <div *ngIf="activated.value">
+        <div>
+            <label>اختر أيام الأسبوع</label>
+            <label class="day">
+              <input type="checkbox" formControlName="monday"> الاثنين
+            </label>
+            <label class="day">
+              <input type="checkbox" formControlName="tuesday"> الثلاثاء
+            </label>
+            <label class="day">
+              <input type="checkbox" formControlName="wednesday"> الأربعاء
+            </label>
+            <label class="day">
+              <input type="checkbox" formControlName="thursday"> الخميس
+            </label>
+            <label class="day">
+              <input type="checkbox" formControlName="friday"> الجمعة
+            </label>
+            <label class="day"> 
+              <input type="checkbox" formControlName="saturday"> السبت
+            </label>
+            <label class="day">
+                <input type="checkbox" formControlName="sunday"> الأحد
+              </label>
+          </div>
+        
+          <div class="prison-input">
+            <label for="startTime">توقيت البداية</label>
+            <input type="time" id="startTime" name="startTime" formControlName="startTime" required>
+          </div>
+        
+          <div class="prison-input">
+            <label for="endTime">توقيت النهاية</label>
+            <input type="time" id="endTime" name="endTime" formControlName="endTime" required>
+          </div>
+
+          
+            
+          <div class="content">
+            <label for="content">محتوى الإرسالية</label>
+            <textarea type="text" id="content" name="content" formControlName="content" required></textarea>
+          </div>
+          <br>
+      </div>
+      
+      <button type="submit" [disabled]="smsPlanificationForm.invalid">تسجيل</button>
+    </form>
+    

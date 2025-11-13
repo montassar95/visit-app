@@ -1,0 +1,205 @@
+.gestion-section {
+    max-width: 95%;
+    margin: 30px auto;
+    font-family: "Cairo", sans-serif;
+    color: #333;
+}
+
+/* === Header === */
+.header-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header-panel h2 {
+    font-size: 28px;
+    color: #007bff;
+    font-weight: 700;
+}
+
+/* === Bouton sortir === */
+.exit-btn {
+    background: linear-gradient(135deg, #ff4b4b, #d62828);
+    color: #fff;
+    border: none;
+    padding: 10px 26px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.exit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 75, 75, 0.3);
+}
+
+/* === Formulaire === */
+.card-form {
+    background: #fff;
+    padding: 25px 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 15px 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #111;
+}
+
+.form-group select,
+.form-group input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+    transition: border-color 0.2s;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+    outline: none;
+}
+
+/* === Boutons du formulaire === */
+.form-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-actions .btn {
+    padding: 10px 24px;
+    margin: 0 6px;
+    border-radius: 25px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-success {
+    background-color: #16a34a;
+    color: #fff;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #9ca3af;
+    color: #fff;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+/* === Tableau === */
+.table-card {
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 18px;
+
+}
+
+th {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.no-data {
+    text-align: center;
+    color: #777;
+    font-size: 16px;
+    padding: 15px;
+}
+
+/* === Badges === */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 18px;
+    margin: 2px;
+}
+
+.badge-active {
+    background: #16a34a;
+    color: #fff;
+}
+
+.badge-ended {
+    background: #9ca3af;
+    color: #fff;
+}
+
+.badge-category {
+    background: #2563eb;
+    color: #fff;
+}
+
+.badge-reason {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* === Icônes === */
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.btn-icon.edit:hover {
+    background: #facc15;
+    color: #fff;
+}
+
+.btn-icon.delete:hover {
+    background: #ef4444;
+    color: #fff;
+}
+
+
+ 

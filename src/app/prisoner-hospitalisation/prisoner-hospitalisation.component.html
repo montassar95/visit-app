@@ -1,0 +1,118 @@
+<app-prisoner-info [prisonerForm]="prisonerForm" [photo]="photo"></app-prisoner-info>
+
+<!-- ========= Gestion des hospitalisations ========= -->
+<div class="gestion-section" dir="rtl">
+    <div class="title-header">
+        <h3>الإستشفاءات</h3>
+        <button type="button" class="btn btn-warning refresh-btn" (click)="resetHospitalisationForm()"
+            [disabled]="loading">
+            <ng-container *ngIf="!loading">
+                <span class="material-icons">refresh</span>
+            </ng-container>
+            <ng-container *ngIf="loading">
+                <span class="material-icons spin">autorenew</span>
+            </ng-container>
+        </button>
+    </div>
+<div  class="form-background">
+    <form [formGroup]="hospitalisationForm" (ngSubmit)="!editMode ? addHospitalisation() : updateHospitalisation()">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="hospital">المستشفى</label>
+                <select id="hospital" formControlName="hospitalId" required>
+                    <option value="" disabled selected>إختر المستشفى</option>
+                    <option *ngFor="let h of hospitals" [value]="h.id">{{ h.name }}</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="specialite">التخصص / القسم</label>
+                <select id="specialite" formControlName="specialiteId" required>
+                    <option value="" disabled selected>إختر التخصص</option>
+                    <option *ngFor="let s of specialites" [value]="s.id">{{ s.name }}</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="medecin">الطبيب المسؤول</label>
+                <select id="medecin" formControlName="medecinId" required>
+                    <option value="" disabled selected>إختر الطبيب</option>
+                    <option *ngFor="let m of medecins" [value]="m.id">{{ m.fullName }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="etatUrgence">الحالة / الإستعجال</label>
+                <select id="etatUrgence" formControlName="etatUrgenceId" required>
+                    <option value="" disabled selected>إختر الحالة</option>
+                    <option *ngFor="let e of etatUrgences" [value]="e.id">{{ e.label }}</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="admissionDate">تاريخ ذهاب</label>
+                <input type="date" id="admissionDate" formControlName="admissionDate" required />
+            </div>
+
+            <div class="form-group">
+                <label for="dischargeDate">تاريخ الإياب</label>
+                <input type="date" id="dischargeDate" formControlName="dischargeDate" />
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success" *ngIf="!editMode"  [disabled]="loading || hospitalisationForm.invalid">إضافة إستشفاء</button>
+            <button type="button" class="btn btn-primary" *ngIf="editMode" (click)="updateHospitalisation()"
+                [disabled]="loading">تحديث الإستشفاء</button>
+            <button type="button" class="btn btn-secondary" *ngIf="editMode" (click)="cancelEdit()"
+                [disabled]="loading">إلغاء</button>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-msg" style="margin-top:8px;color:#b00020">
+            {{ errorMessage }}
+        </div>
+    </form>
+    </div>
+</div>
+
+<!-- Tableau des hospitalisations -->
+<div class="affiche-table" dir="rtl" style="margin-top:16px;">
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>ع/ر</th>
+                <th>المستشفى</th>
+                <th>التخصص</th>
+                <th>الطبيب</th>
+                <th>حالة الاستعجال</th>
+                <th>تاريخ الدخول</th>
+                <th>تاريخ الخروج</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let hosp of hospitalisations; let i = index">
+                <td>{{ hospitalisations?.length - i }}</td>
+                <td>{{ hosp.hospitalName }}</td>
+                <td>{{ hosp.specialiteName }}</td>
+                <td>{{ hosp.medecinName }}</td>
+                <td>{{ hosp.etatUrgenceLabel }}</td>
+                <td>{{ hosp.admissionDate | date:'yyyy/MM/dd' }}</td>
+                <td>
+                    <span *ngIf="hosp.dischargeDate; else stillInHospital">{{ hosp.dischargeDate | date:'yyyy/MM/dd'
+                        }}</span>
+                    <ng-template #stillInHospital><span class="still-in-alerte">مقيم بالمستشفى</span></ng-template>
+                </td>
+                <td>
+                    <button class="btn btn-warning btn-sm" (click)="editHospitalisation(hosp)">تعديل</button>
+                    <button class="btn btn-danger btn-sm" (click)="deleteHospitalisation(hosp)">حذف</button>
+                </td>
+            </tr>
+            <tr *ngIf="hospitalisations?.length === 0">
+                <td colspan="8" style="text-align:center">لا توجد مستشفيات</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

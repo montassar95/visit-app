@@ -1,0 +1,306 @@
+/* Wrapper avec fond pour le formulaire */
+.form-background {
+    background: #f9fafb;
+    /* couleur claire, changez selon vos goûts */
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.603);
+    margin-bottom: 20px;
+}
+
+/* Global Wrapper */
+.sanction-wrapper {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+    font-family: "Tajawal", sans-serif;
+    direction: rtl;
+    /* Active RTL pour l'arabe */
+}
+
+/* Section header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1f2937;
+}
+
+.btn-refresh {
+    border: none;
+    background: #facc15;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-refresh:hover {
+    background: #eab308;
+}
+
+/* Cards */
+.card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #2563eb;
+}
+
+/* Grid Layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    /* Espace entre les champs */
+}
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+    /* espace entre les inputs */
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #374151;
+    text-align: right;
+    /* alignement arabe */
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    transition: 0.3s;
+    font-size: 17px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+
+/* Chips style */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+.chips li {
+    padding: 6px 12px;
+    background: #e0e1e280;
+    border-radius: 16px;
+    font-size: 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.chips button {
+    border: none;
+    background: transparent;
+    color: #ef4444;
+    cursor: pointer;
+}
+
+/* Buttons */
+.btn-add {
+    margin-bottom: 10px;
+    background: #22c55e;
+    color: #fff;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background: #16a34a;
+}
+
+.btn-submit {
+    background: #2563eb;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background: #1e40af;
+}
+
+/* Table */
+.sanction-table {
+    margin-top: 25px;
+}
+
+.sanction-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sanction-table th,
+.sanction-table td {
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    text-align: center;
+}
+
+.sanction-table th {
+    background: #3b82f6;
+    color: white;
+}
+
+.btn-edit {
+    background: #f97316;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-edit:hover {
+    background: #ea580c;
+}
+
+/* ================= POPUP ================== */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.popup-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    direction: rtl;
+    text-align: right;
+}
+
+.popup-card h4 {
+    margin-bottom: 16px;
+    font-size: 18px;
+    color: #1f2937;
+}
+
+.popup-form input,
+.popup-form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.popup-actions button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Btns Arabic */
+.popup-actions button:first-child {
+    background: #22c55e;
+    color: #fff;
+}
+
+/* ✅ إضافة */
+.popup-actions button:last-child {
+    background: #ef4444;
+    color: #fff;
+}
+
+/* ❌ إلغاء */
+
+
+.save-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.save-message {
+    background: #fff;
+    padding: 16px 24px;
+    border-radius: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2563eb;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

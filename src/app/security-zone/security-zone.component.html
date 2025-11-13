@@ -1,0 +1,44 @@
+
+
+
+<br>
+<br>
+<br>
+
+
+<div class="security-container" dir="rtl">
+    <h2>إدارة المناطق والمراكز الأمنية</h2>
+
+    <!-- Zones -->
+    <div class="section">
+        <h3>المناطق الأمنية</h3>
+        <div class="add-form">
+            <input type="text" placeholder="اسم المنطقة" [(ngModel)]="newZone" />
+            <button (click)="addZone()">إضافة</button>
+        </div>
+
+        <ul class="zone-list">
+            <li *ngFor="let z of zones" [class.selected]="z.id === selectedZoneId"
+                (click)="selectedZoneId = z.id; loadCenters()">
+                {{ z.name }}
+                <button class="delete" (click)="deleteZone(z.id!); $event.stopPropagation()">🗑</button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Centers -->
+    <div class="section" *ngIf="selectedZoneId">
+        <h3>المراكز التابعة للمنطقة المحددة</h3>
+        <div class="add-form">
+            <input type="text" placeholder="اسم المركز" [(ngModel)]="newCenter" />
+            <button (click)="addCenter()">إضافة</button>
+        </div>
+
+        <ul class="center-list">
+            <li *ngFor="let c of centers">
+                {{ c.name }}
+                <button class="delete" (click)="deleteCenter(c.id!)">🗑</button>
+            </li>
+        </ul>
+    </div>
+</div>

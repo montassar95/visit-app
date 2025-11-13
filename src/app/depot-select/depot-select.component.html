@@ -1,0 +1,83 @@
+<form [formGroup]="dateForm" class="form-modern" (ngSubmit)="onSubmit()">
+
+    <div class="form-row">
+
+        <!-- Sélection prison -->
+        <div class="form-group">
+            <label>
+                <i class="material-icons icon-animate icon-prison">apartment</i> السجن
+            </label>
+            <select formControlName="prison">
+                <option *ngFor="let prison of prisons" [ngValue]="prison">{{ prison.name }}</option>
+            </select>
+        </div>
+
+        <!-- Date from -->
+        <div class="form-group">
+            <label>
+                <i class="material-icons icon-animate">calendar_today</i> من تاريخ
+            </label>
+            <input type="date" formControlName="from">
+            <br>
+        <!-- </div>
+
+      
+        <div class="form-group"> -->
+            <label>
+                <i class="material-icons icon-animate">calendar_today</i> إلى تاريخ
+            </label>
+            <input type="date" formControlName="to">
+        </div>
+
+        <!-- Type de mouvement -->
+        <div class="form-group visit-type-group">
+            <label>
+                <i class="material-icons icon-animate icon-move">swap_horiz</i> نوع الحركة
+            </label>
+            <div class="radio-group">
+
+                <!-- Première partie: 3 colonnes -->
+                <div class="radio-col col-3">
+                    <label class="badge-radio nouveau">
+                        <input type="radio" formControlName="mouvementType" value="nouveauEntree">
+                        دخول جدد
+                        <span class="badge new-badge">جدد</span>
+                    </label>
+                    <label class="badge-radio mutationSortie">
+                        <input type="radio" formControlName="mouvementType" value="mutationSortie">
+                        خروج نقل
+                        <span class="badge warning-badge">!</span>
+                    </label>
+                    <label class="badge-radio mutationEntree">
+                        <input type="radio" formControlName="mouvementType" value="mutationEntree">
+                        دخول نقل
+                        <span class="badge info-badge">i</span>
+                    </label>
+                </div>
+
+                <!-- Deuxième partie: 2 colonnes -->
+                <div class="radio-col col-2">
+                    <label class="badge-radio liberationSortie">
+                        <input type="radio" formControlName="mouvementType" value="liberationSortie">
+                        خروج سراح
+                        <span class="badge success-badge">✔</span>
+                    </label>
+                    <label class="badge-radio residant">
+                        <input type="radio" formControlName="mouvementType" value="residant">
+                        المقيمين حالياً
+                        <span class="badge active-badge">✓</span>
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bouton rechercher -->
+    <div class="form-actions">
+        <button type="submit" [disabled]="dateForm.invalid">
+            <i class="material-icons icon-submit">search</i> بحث
+        </button>
+    </div>
+</form>

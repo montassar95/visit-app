@@ -1,0 +1,97 @@
+<div class="title-wrapper">
+	<i class="material-icons" style="color:#1877f2; margin-left: 8px;">security</i>
+	<span class="title">متابعة السجناء</span>
+	<span class="badge" style="margin-right: 8px;">مهم</span>
+</div>
+
+<div class="layout-container">
+	<!-- Tableau de bord -->
+	<div class="dashboard-side">
+		<app-prisoner-dashboard [selectedRegionData]="selectedRegionData">
+		</app-prisoner-dashboard>
+	</div>
+
+	<!-- Carte -->
+	<div class="map-card-side">
+		<div class="map-wrapper">
+			<svg viewBox="0 50 400 550" preserveAspectRatio="xMidYMid meet">
+				<!-- 🔹 Les régions -->
+				<g *ngFor="let region of regionKeys">
+					<path *ngFor="let path of getRegionPaths(region)" class="region"
+						[class.active]="selectedRegionData.name === region" [attr.d]="path" (click)="onRegionClick(region)"
+						(mouseover)="showTooltip(getRegionName(region))" (mousemove)="onMouseMove($event)"
+						(mouseleave)="hideTooltip()">
+					</path>
+				</g>
+
+				<!-- 🔸 Les prisons -->
+				<g *ngFor="let prison of prisons">  
+					<!-- 🔸 Les prisons -->
+					<g [attr.transform]="'translate(' + prison.x + ',' + prison.y + ')'">
+					<path class="prison-marker" [ngClass]="{
+					    'marker-prison': prison.type === 'prison',
+					    'marker-centre': prison.type === 'centre'
+					  }" d="M2 0C0.9 0 0 0.9 0 2C0 3.1 2 6 2 6S4 3.1 4 2C4 0.9 3.1 0 2 0Z"
+						(mouseover)="showTooltip(prison.region, prison.name, prison.type , $event)" (mousemove)="onMouseMove($event)"
+						(mouseleave)="hideTooltip()">
+					</path>
+					</g>
+
+				</g>
+			</svg>
+		</div>
+	</div>
+</div>
+
+ 
+<div class="tooltip" [ngClass]="{ show: tooltipText }" [ngStyle]="{ top: tooltipY + 'px', left: tooltipX + 'px' }">
+
+	<!-- 🔹 Tooltip Prison -->
+	<ng-container *ngIf="tooltipPrison">
+		<div class="tooltip-prison">
+			<div class="tooltip-icon-wrapper">
+				<img *ngIf=" tooltipPrison === 'prison'"  src="assets/prison_icon3.png" class="prison-icon" />
+				<img *ngIf=" tooltipPrison === 'centre'" src="assets/centre.png" class="prison-icon" />
+				
+				<span class="badge animated-badge">مهم</span>
+			</div>
+			<div class="tooltip-content">
+				<span *ngIf=" tooltipPrison === 'prison'"  class="tooltip-title" style="color: blue;"> سجــــــن {{ tooltipText }}</span>
+				<span *ngIf=" tooltipPrison === 'centre'"  class="tooltip-title" style="color: green;">  مركز إصلاح الأطفال الجانحين {{ tooltipText }}</span>
+				
+				<div class="tooltip-stats">
+					<span>عدد المقيمين: 500</span>
+					<span>عدد المحكومين: 50</span>
+					<span>عدد المرضى: 20</span>
+				</div>
+			</div>
+		</div>
+	</ng-container>
+
+	<!-- 🔹 Tooltip Gouvernorat -->
+	<ng-container *ngIf="!tooltipPrison">
+		<div class="tooltip-region">
+			<div class="tooltip-icon-wrapper">
+				<img src="assets/google-maps.png" class="region-icon" />
+			</div>
+			<div class="tooltip-content">
+				<span class="tooltip-title">ولايــــــة {{ tooltipText }}</span>
+				<ul class="prison-list" *ngIf="getPrisonsByRegion(tooltipText)?.length > 0; else noPrison">
+					<li *ngFor="let prison of getPrisonsByRegion(tooltipText)">
+						<img *ngIf=" prison.type === 'prison'" src="assets/prison_icon3.png" class="prison-icon-small" />
+						<span *ngIf=" prison.type === 'prison'"  class="prison-name">سجــــــن {{ prison.name }}</span>
+<img  *ngIf=" prison.type === 'centre'" src="assets/centre.png" class="prison-icon-small" />
+<span *ngIf=" prison.type === 'centre'" class="prison-name">مركز إصلاح الأطفال الجانحين {{ prison.name }}</span>
+							 
+					</li>
+				</ul>
+				<ng-template #noPrison>
+					<p class="no-prison">لا توجد سجون بهذه الولاية</p>
+				</ng-template>
+			</div>
+		</div>
+	</ng-container>
+
+</div>
+
+

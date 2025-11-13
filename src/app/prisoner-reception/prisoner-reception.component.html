@@ -1,0 +1,133 @@
+<app-prisoner-info [prisonerForm]="prisonerForm" [photo]="photo"></app-prisoner-info>
+
+
+
+
+
+
+
+
+
+<div class="gestion-section" dir="rtl">
+
+    <mat-tab-group mat-align-tabs="center" class="modern-tab-group">
+        <!-- ====== Onglet 1 : Gestion des visiteurs ====== -->
+        <mat-tab label="   إستقبال الزيارات">
+<!-- ========= Gestion des visiteurs ========= -->
+<div class="title-header">
+  
+    <button type="button" class="btn btn-warning refresh-btn" (click)="resetForm()">
+        <span class="material-icons">refresh</span>
+    </button>
+</div>
+
+<div class="form-background">
+    <form [formGroup]="visitorForm" (ngSubmit)="saveVisitor()">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="firstName">الإسم</label>
+                <input type="text" id="firstName" formControlName="firstName">
+            </div>
+            <div class="form-group">
+                <label for="fatherName">إسم الأب</label>
+                <input type="text" id="fatherName" formControlName="fatherName">
+            </div>
+            <div class="form-group">
+                <label for="grandFatherName">إسم الجد</label>
+                <input type="text" id="grandFatherName" formControlName="grandFatherName">
+            </div>
+            <div class="form-group">
+                <label for="lastName">اللقب</label>
+                <input type="text" id="lastName" formControlName="lastName">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="phone">رقم الهاتف</label>
+                <input type="text" id="phone" formControlName="phone">
+            </div>
+            <div class="form-group">
+                <label for="relationship">صلة القرابة</label>
+                <select id="relationship" formControlName="relationship">
+                    <option value="" disabled>إختر</option>
+                    <option *ngFor="let rel of relationshipList" [value]="rel">{{ rel }}</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="visitType">نوع الزيارة</label>
+                <select id="visitType" formControlName="visitType">
+                    <option value="" disabled>إختر نوع الزيارة</option>
+                    <option *ngFor="let type of visitTypeList" [value]="type">{{ type }}</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="visitDateTime">تاريخ و ساعة الزيارة</label>
+                <input type="text" id="visitDateTime" [value]="currentDateTime" disabled>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success" *ngIf="editingIndex === null">إضافة زائر</button>
+            <button type="button" class="btn btn-primary" *ngIf="editingIndex !== null" (click)="updateVisitor()">تعديل
+                الزائر</button>
+            <button type="button" class="btn btn-secondary" (click)="resetForm()">إلغاء</button>
+        </div>
+
+    </form>
+</div>
+
+<div class="affiche-table">
+    <table>
+        <thead>
+            <tr>
+                <th>الإسم</th>
+                <th>إسم الأب</th>
+                <th>إسم الجد</th>
+                <th>اللقب</th>
+                <th>رقم الهاتف</th>
+                <th>صلة القرابة</th>
+                <th>نوع الزيارة</th>
+                <th>تاريخ و ساعة الزيارة</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let v of visitors; let i = index">
+                <td>{{v.firstName}}</td>
+                <td>{{v.fatherName}}</td>
+                <td>{{v.grandFatherName}}</td>
+                <td>{{v.lastName}}</td>
+                <td>{{v.phone}}</td>
+                <td>{{v.relationship}}</td>
+                <td>{{v.visitType}}</td>
+                <td>{{v.visitDateTime | date:'yyyy/MM/dd HH:mm'}}</td>
+                <td>
+                    <button class="btn btn-warning btn-sm" (click)="editVisitor(i)">تعديل</button>
+                    <button class="btn btn-danger btn-sm" (click)="deleteVisitor(i)">حذف</button>
+                </td>
+            </tr>
+            <tr *ngIf="visitors.length === 0">
+                <td colspan="9" style="text-align:center">لا توجد زوار</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+        </mat-tab>
+
+        <!-- ====== Onglet 2 : Historique des SMS ====== -->
+        <mat-tab label="سجل الإرساليات">
+            <app-prisoner-sms-history [idPrisoner]="idPrisoner"></app-prisoner-sms-history>
+        </mat-tab>
+
+    </mat-tab-group>
+
+    <!-- Boutons principaux -->
+    <div class="dialog-actions">
+        <button mat-raised-button color="primary" (click)="exit()">خروج</button>
+    </div>
+</div>
+
+
+

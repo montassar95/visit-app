@@ -1,0 +1,151 @@
+ 
+                        <!-- <ng-container *ngIf="e.statutDLR != null; else nullValue" [ngSwitch]="e.statutDLR">
+                            <span *ngSwitchCase="1" class="material-icons success" title="تم التسليم للهاتف">done</span>
+                             <span *ngSwitchCase="4" class="material-icons pending"
+                                title="في قائمة انتظار SMSC">schedule</span> 
+                             <span *ngSwitchCase="8" class="material-icons smsc"
+                                title="تم التسليم إلى SMSC">outbox</span>  
+                            <span *ngSwitchCase="2" class="material-icons failed"
+                                title="لم يتم التسليم للهاتف">error</span>
+                            <span *ngSwitchCase="16" class="material-icons rejected"
+                                title="      خطأ ف رقم   ">block</span>
+                            <span *ngSwitchDefault class="material-icons unknown"
+                                title="     منتظر">help_outline</span>
+                        </ng-container> -->
+                        <div class="table-container" dir="rtl">
+  <button type="button" class="btn-refresh" (click)="loadEntrantEvents()">
+    <span class="material-icons refresh-icon">refresh</span>
+  </button>
+
+  <div *ngIf="eventEntrantList?.length > 0; else noSMS">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>رقم</th>
+          <th>عدد المذكرة</th>
+          <th>اسم السجن</th>
+          <th>عدد الإيقاف</th>
+          <th>تاريخ الحدث</th>
+          <th>الحدث</th>
+          <th>حالة الرسالة</th>
+          <th>تاريخ الإرسال للمشغل</th>
+          <th>الزائر</th>
+          <th>صلة القرابة</th>
+          <th>رقم الهاتف</th>
+          <th>حالة التسليم</th>
+          <th>تاريخ رد المشغل</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let e of eventEntrantList; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ e.prisonerId }}</td>
+          <td>{{ e.namePrison }}</td>
+          <td>{{ e.codeResidance }}</td>
+          <td>{{ e.eventDate | date: 'dd/MM/yyyy' }}</td>
+
+          <td>
+            <span
+              class="badge"
+              [ngClass]="{
+                liberation: e.libelleStatutResidance === 'Liberation',
+                entrant: e.libelleStatutResidance === 'Entrant',
+                visit: e.libelleStatutResidance === 'Visit'
+              }"
+            >
+              {{
+                e.libelleStatutResidance === 'Liberation'
+                  ? 'إشعار بالسراح'
+                  : e.libelleStatutResidance === 'Entrant'
+                  ? 'إشعار بدخول'
+                  : e.libelleStatutResidance === 'Visit'
+                  ? 'إشعار بتوقيت زيارة'
+                  : e.libelleStatutResidance
+              }}
+            </span>
+          </td>
+
+          <td>
+            <span
+              class="badge sms-status"
+              [ngClass]="{
+                pending: e.statutSMS === null,
+                failed: e.statutSMS === 'FAILED',
+                ready: e.statutSMS === 'READY',
+                sent: e.statutSMS === 'SENT'
+              }"
+            >
+              {{
+                e.statutSMS === null
+                  ? 'في انتظار التأكيد'
+                  : e.statutSMS === 'FAILED'
+                  ? 'فشل الإرسال'
+                  : e.statutSMS === 'READY'
+                  ? 'جاهز للإرسال'
+                  : e.statutSMS === 'SENT'
+                  ? 'تم الإرسال للمشغل'
+                  : e.statutSMS
+              }}
+            </span>
+          </td>
+
+          <td>{{ e.sentDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ e.visitorFirstName }} {{ e.visitorLastName }}</td>
+          <td>{{ e.relationShip }}</td>
+          <td>{{ e.visitorPhone }}</td>
+
+          <td class="dlr-status">
+           <ng-container *ngIf="e.statutDLR != null; else nullValue" [ngSwitch]="e.statutDLR">
+  <!-- ✅ Succès -->
+  <img 
+    *ngSwitchCase="1" 
+    src="assets/sms_sent.png" 
+    class="icon-status bounce" 
+    title="تم التسليم للهاتف"
+  />
+
+  <!-- ❌ Échec -->
+  <img 
+    *ngSwitchCase="2" 
+    src="assets/sms_not_received.png" 
+    class="icon-status shake" 
+    title="لم يتم التسليم للهاتف"
+  />
+
+  <!-- 🚫 Numéro invalide -->
+  <img 
+    *ngSwitchCase="16" 
+    src="assets/cross.png" 
+    class="icon-status pulse" 
+    title="خطأ في الرقم"
+  />
+
+  <!-- ⏳ En attente -->
+  <img 
+    *ngSwitchDefault 
+    src="assets/sms_ready1.png" 
+    class="icon-status spin" 
+    title="منتظر"
+  />
+</ng-container>
+
+<ng-template #nullValue>
+  <span class="text-muted">----</span>
+</ng-template>
+
+          </td>
+
+          <td>
+            <span *ngIf="e.dlrDate; else noDLR">{{ e.dlrDate | date: 'dd/MM/yyyy HH:mm' }}</span>
+            <ng-template #noDLR>—</ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noSMS>
+    <div class="empty-state">لا يوجد سجل للرسائل القصيرة</div>
+  </ng-template>
+</div>

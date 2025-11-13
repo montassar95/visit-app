@@ -1,0 +1,12 @@
+
+<div class="card-container">
+    <mat-card class="day-card" *ngFor="let day of days; let i = index" [style.background-color]="cardColors[i]" (click)="openTimeSlotsPopup(day.timeSlots, day.visitCounts, day.name)">
+      <mat-card-header>
+        <mat-card-title >{{ day.name }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>مجموع الزيارات: <span style="font-weight: 400;">{{ day.total }}</span></p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  

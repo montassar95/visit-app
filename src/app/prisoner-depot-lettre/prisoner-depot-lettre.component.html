@@ -1,0 +1,46 @@
+<app-prisoner-info [prisonerForm]="prisonerForm" [photo]="photo"></app-prisoner-info>
+
+
+
+<!-- Zone et Centre de sécurité -->
+ <!-- *ngIf="prisonerForm && prisonerForm.get('statutResidance').value==='E'" -->
+<div [formGroup]="securityZoneForm" class=" security-row" dir="rtl" > 
+
+    <!-- Notification Oui/Non -->
+    <div class="security-group wants-notif" style="margin-left:auto;">
+        <label>يرغب في الإعلام :</label>
+        <div class="radio-group">
+            <label>
+                <input type="radio" formControlName="wantsNotification" value="yes"> نعم
+            </label>
+            <label>
+                <input type="radio" formControlName="wantsNotification" value="no"> لا
+            </label>
+        </div>
+    </div>
+
+    <!-- Centre de sécurité -->
+    <div class="security-group">
+        <label for="securityCenter">مركز الأمن :</label>
+        <select id="securityCenter" formControlName="securityCenter">
+            <option value="" disabled selected>إختر مركز الأمن</option>
+            <option *ngFor="let c of centers" [value]="c.id">{{ c.name }}</option>
+        </select>
+    </div>
+
+    <!-- Zone de sécurité -->
+    <div class="security-group">
+        <label for="securityZone">منطقة الأمن :</label>
+        <select id="securityZone" formControlName="securityZone" (change)="onZoneChange($event)">
+            <option value="" disabled selected>إختر منطقة الأمن</option>
+            <option *ngFor="let z of zones" [value]="z.id">{{ z.name }}</option>
+        </select>
+    </div>
+
+</div>
+<!-- ====== Zone et Centre de sécurité + Notification ====== -->
+<!-- *ngIf="prisonerForm && prisonerForm.get('wantsNotification').value === 'yes'" -->
+<app-security-notification-print >
+</app-security-notification-print>
+
+ 

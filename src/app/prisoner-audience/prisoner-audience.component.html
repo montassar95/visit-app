@@ -1,0 +1,98 @@
+<app-prisoner-info [prisonerForm]="prisonerForm" [photo]="photo"></app-prisoner-info>
+
+<!-- ========= Gestion des audiences ========= -->
+<div class="gestion-section" dir="rtl">
+    <div class="title-header">
+        <h3>الجلسات</h3>
+        <button type="button" class="btn btn-warning refresh-btn" (click)="resetAudienceForm()" [disabled]="loading">
+            <ng-container *ngIf="!loading">
+                <span class="material-icons">refresh</span>
+            </ng-container>
+            <ng-container *ngIf="loading">
+                <span class="material-icons spin">autorenew</span>
+            </ng-container>
+        </button>
+    </div>
+<div   class="form-background">
+    <form [formGroup]="audienceForm" (ngSubmit)="addAudience()">
+        <div class="form-row">
+            <!-- Date audience -->
+            <div class="form-group">
+                <label for="dateAudience">تاريخ الجلسة</label>
+                <input type="date" id="dateAudience" formControlName="dateAudience" />
+            </div>
+
+            <!-- Tribunal -->
+            <div class="form-group">
+                <label for="tribunal">المحكمة</label>
+                <select id="tribunal" formControlName="tribunalId" required>
+                    <option value="" disabled selected>إختر المحكمة</option>
+                    <option *ngFor="let t of tribunaux" [value]="t.id">{{ t.name }}</option>
+                </select>
+            </div>
+
+            <!-- Type audience -->
+            <div class="form-group">
+                <label for="typeAudience">نوع الجلسة</label>
+                <select id="typeAudience" formControlName="typeAudienceId" >  <!-- required -->
+                    <option value="" disabled selected>إختر النوع</option>
+                    <option *ngFor="let ta of typesAudiences" [value]="ta.id">{{ ta.label }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions" style="margin-top: 1rem;">
+            <!-- Bouton Ajouter (désactivé en editMode) -->
+            <button type="submit" class="btn btn-success" *ngIf="!editMode"
+                [disabled]="loading || audienceForm.invalid">
+                إضافة جلسة
+            </button>
+
+            <!-- Bouton Mettre à jour (visible en editMode) -->
+            <button type="button" class="btn btn-primary" (click)="updateAudience()" *ngIf="editMode"
+                [disabled]="loading || audienceForm.invalid">
+                تحديث الجلسة
+            </button>
+
+            <!-- Bouton Annuler (visible en editMode) -->
+            <button *ngIf="editMode" type="button" class="btn btn-secondary" (click)="cancelEdit()"
+                [disabled]="loading">
+                إلغاء
+            </button>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-msg" style="margin-top:8px;color:#b00020">
+            {{ errorMessage }}
+        </div>
+    </form>
+</div>
+</div>
+
+<!-- Tableau des audiences -->
+<div class="affiche-table" dir="rtl" style="margin-top:16px;">
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>التاريخ</th>
+                <th>المحكمة</th>
+                <th>نوع الجلسة</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let a of audiences">
+                <td>{{ a.dateAudience | date: "yyyy/MM/dd" }}</td>
+                <td>{{ a.tribunalName }}</td>
+                <td>{{ a.typeAudienceLabel }}</td>
+                <td>
+                    <button class="btn btn-warning btn-sm" (click)="editAudience(a)" [disabled]="loading">تعديل</button>
+                    <button class="btn btn-danger btn-sm" (click)="deleteAudience(a.id)"
+                        [disabled]="loading">حذف</button>
+                </td>
+            </tr>
+            <tr *ngIf="audiences.length === 0">
+                <td colspan="4" style="text-align:center">لا توجد جلسات</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

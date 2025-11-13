@@ -1,0 +1,158 @@
+h1 {
+    font-size: 28px;
+    color: #333;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Your CSS file */
+
+.table-container {
+    overflow-x: auto; /* Enable horizontal scrolling for small screens */
+}
+
+.prisoners-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  table-layout: fixed; /* Add this property */
+}
+
+.prisoners-table th,
+.prisoners-table td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ddd;
+  font-size: 18px;
+}
+
+
+
+.prisoners-table th {
+  background-color: #56eeff64;
+}
+
+.prisoners-table tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+.prisoners-table tbody tr:hover {
+    cursor: pointer;
+    background-color: #f0f0f0;
+}
+
+
+@media (max-width: 600px) {
+  .table-container {
+    overflow-x: auto; /* Enable horizontal scrolling for small screens */
+  }
+
+  .prisoners-table {
+    font-size: 14px; /* Reduce font size for smaller screens */
+  }
+
+  /* Add any other responsive styles as needed */
+}
+  
+
+
+
+/* styles.css */
+
+.container {
+  margin: 20px;
+}
+
+.mat-form-field {
+  width: 50%;
+  margin: auto;
+}
+
+::ng-deep .mat-form-field-label {
+  font-size: 20px !important;
+  font-weight: bold !important;
+}
+
+.mat-form-field input[matInput] {
+  font-size: 20px;
+  font-weight: bold !important;
+}
+
+::ng-deep .mat-focused .mat-form-field-label {
+  color: rgb(5, 90, 126) !important;
+}
+
+::ng-deep .mat-form-field-ripple {
+  background-color: rgb(21, 146, 200) !important;
+}
+
+.mat-elevation-z8 {
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* Center text in table cells */
+.mat-header-cell, .mat-cell {
+  text-align: center;
+}
+
+/* Adjust the styles for the table columns if needed */
+.mat-column-statutSMS,
+.mat-column-idPrisoner,
+.mat-column-fullName,
+.mat-column-eventDate,
+.mat-column-statutResidance,
+.mat-column-visitors,
+.mat-column-dayTime {
+  font-size: 20px;
+}
+
+.mat-column-fullName.mat-cell:hover,
+.mat-column-statutResidance.mat-cell:hover,
+.mat-column-visitors.mat-cell:hover,
+.mat-column-dayTime.mat-cell:hover {
+  cursor: pointer;
+} 
+
+.paginator {
+  margin: auto;
+}
+
+
+div[ngIfType="4"] {
+  background-color: #f2f2f2; /* Light gray background color */
+  padding: 10px;
+  border: 1px solid #ccc; /* Gray border */
+  border-radius: 5px; /* Rounded corners */
+  margin-top: 10px; /* Add top margin for separation */
+  text-align: center; /* Center the text */
+  font-size: 22px;
+  font-weight: 500;
+  color: rgb(3, 135, 164);
+}
+
+
+div[ngIfType="3"] {
+  background-color: #f2f2f2; /* Light gray background color */
+  padding: 10px;
+  border: 1px solid #ccc; /* Gray border */
+  border-radius: 5px; /* Rounded corners */
+  margin-top: 10px; /* Add top margin for separation */
+  text-align: center; /* Center the text */
+  font-size: 22px;
+  font-weight: 500;
+  color: red;
+}
+
+
+
+::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: rgb(31, 142, 176) !important;
+}
+
+.mat-form-field input[matInput] {
+    font-size: 20px;
+}
+

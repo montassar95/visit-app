@@ -1,0 +1,109 @@
+<form [formGroup]="dateForm" class="form-modern" (ngSubmit)="onSubmit()">
+
+    <div class="form-row">
+        <!-- Sélection prison -->
+        <div class="form-group">
+            <label><i class="material-icons icon-animate icon-prison">apartment</i> السجن</label>
+            <select formControlName="prison">
+                <option *ngFor="let prison of prisons" [ngValue]="prison">{{ prison.name }}</option>
+            </select>
+        <!--   <label>المركز</label>
+            <select formControlName="center">
+                <option value="">اختر المركز</option>
+                <option *ngFor="let c of centres" [value]="c.id">{{ c.name }}</option>
+            </select>
+            <label>المجمع</label>
+            <select formControlName="complexe">
+                <option value="">اختر المجمع</option>
+                <option *ngFor="let c of complexes" [value]="c.id">{{ c.name }}</option>
+            </select>
+            <label>الجناح</label>
+            <select formControlName="pavilion">
+                <option value="">اختر الجناح</option>
+                <option *ngFor="let p of pavilions" [value]="p.id">{{ p.name }}</option>
+            </select>
+            <label>الغرفة</label>
+            <select formControlName="room">
+                <option value="">اختر الغرفة</option>
+                <option *ngFor="let r of rooms" [value]="r.id">{{ r.name }}</option>
+            </select> -->
+            <br>
+            <label><i class="material-icons icon-animate icon-date">calendar_today</i> التاريخ</label>
+            <input type="date" formControlName="uniqueDate">
+        </div>
+
+        <!-- Type de mouvement -->
+        <div class="form-group visit-type-group">
+            <label><i class="material-icons icon-animate icon-move">swap_horiz</i> نوع الحركة</label>
+
+            <div class="radio-group">
+
+                <div class="radio-row">
+
+                    <!-- دخول جدد -->
+                    <label class="badge-radio nouveau" [ngStyle]="getRadioStyle('nouveauEntree', '#26c6da')">
+                        <input type="radio" formControlName="mouvementType" value="nouveauEntree">
+                        دخول جدد
+                        <span class="badge new-badge">جدد</span>
+                    </label>
+
+                    <!-- خروج سراح -->
+                    <label class="badge-radio liberationSortie"
+                        [ngStyle]="getRadioStyle('liberationSortie', '#4caf50')">
+                        <input type="radio" formControlName="mouvementType" value="liberationSortie">
+                        خروج سراح
+                        <span class="badge success-badge">✔</span>
+                    </label>
+
+                    <!-- مستشفيات -->
+                    <label class="badge-radio hopital" [ngStyle]="getRadioStyle('hopital', '#03a9f4')">
+                        <input type="radio" formControlName="mouvementType" value="hopital">
+                        مستشفيات
+                        <span class="badge hopital-badge">م</span>
+                    </label>
+                </div>
+
+                <div class="radio-row">
+
+                    <!-- دخول نقل -->
+                    <label class="badge-radio mutationEntree" [ngStyle]="getRadioStyle('mutationEntree', '#2196f3')">
+                        <input type="radio" formControlName="mouvementType" value="mutationEntree">
+                        دخول نقل
+                        <span class="badge info-badge">i</span>
+                    </label>
+
+                    <!-- خروج نقل -->
+                    <label class="badge-radio mutationSortie" [ngStyle]="getRadioStyle('mutationSortie', '#ff9800')">
+                        <input type="radio" formControlName="mouvementType" value="mutationSortie">
+                        خروج نقل
+                        <span class="badge warning-badge">!</span>
+                    </label>
+
+                    <!-- عقوبات -->
+                    <label class="badge-radio sanction" [ngStyle]="getRadioStyle('sanction', '#9c27b0')">
+                        <input type="radio" formControlName="mouvementType" value="sanction">
+                        عقوبات
+                        <span class="badge sanction-badge">ع</span>
+                    </label>
+                </div>
+
+                <div class="radio-row">
+                    <!-- المقيمين حالياً -->
+                    <label class="badge-radio residant" [ngStyle]="getRadioStyle('residant', '#607d8b')">
+                        <input type="radio" formControlName="mouvementType" value="residant">
+                        المقيمين حالياً (نقل بين الغرف)
+                        <span class="badge active-badge">✓</span>
+                    </label>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton -->
+    <div class="form-actions">
+        <button type="submit" [disabled]="dateForm.invalid">
+            <i class="material-icons icon-submit">search</i> بحث
+        </button>
+    </div>
+</form>

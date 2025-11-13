@@ -1,0 +1,142 @@
+ 
+
+<div class="title-wrapper">
+  <i class="material-icons" style="color:#1877f2; margin-left: 8px;">security</i>
+  <span class="title"> {{ title }} </span>
+  <span class="badge" style=" margin-right: 8px;">مهم</span>
+</div>
+<app-menu-prison-list (formSubmitted)="onSubmitListType($event)"></app-menu-prison-list>
+
+<br>
+<div *ngIf="prison && statutSMS && listeType"
+  style="margin: auto; text-align: center; display: flex; justify-content: center;">
+  <img *ngIf="type == 0" src="assets/send-data.png" width="60" style="margin-left: 50px; cursor: pointer;"
+    (click)="showPopup()">
+  <img src="assets/print.png" width="60" style="cursor: pointer;" (click)="generatePdf()">
+</div>
+<br>
+
+<div *ngIf="isLoading" style="margin-right: 45%;">
+  <mat-spinner></mat-spinner>
+</div>
+<div *ngIf="hasError" ngIfType="3">
+  <p>هناك خطأ من الخادم! لايمكن إظهار النتائج</p>
+</div>
+
+<div *ngIf="!isLoading && !hasError && prison;" ngIfType="4">
+  <p> المجموع الإرساليات: {{ dataSource.data.length }}</p>
+</div>
+
+<section class="container">
+  <div style="text-align: center;">
+    <mat-form-field appearance="fill">
+      <mat-label>بحث</mat-label>
+      <input matInput placeholder="كلمة البحث" (input)="applyFilter($event)">
+    </mat-form-field>
+  </div>
+
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+    <ng-container matColumnDef="statutSMS">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;"> الوضعية </th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+        <div *ngIf=" element.statutSMS != 'READY' && element.statutSMS != 'SENT'">
+          <div *ngIf="listeType == 'E' || listeType == 'M'">
+            <mat-checkbox *ngIf="element.visitorsDto && element.visitorsDto.length > 0 && !element.day && !element.time"
+              (change)="onCheckboxChange($event, element)">
+            </mat-checkbox>
+          </div>
+
+          <div *ngIf="listeType == 'O'">
+            <mat-checkbox *ngIf="element.visitorsDto && element.visitorsDto.length > 0 && element.day && element.time"
+              (change)="onCheckboxChange($event, element)">
+            </mat-checkbox>
+          </div>
+
+          <div *ngIf="listeType == 'L'">
+            <mat-checkbox *ngIf="element.visitorsDto && element.visitorsDto.length > 0"
+              (change)="onCheckboxChange($event, element)">
+            </mat-checkbox>
+          </div>
+
+        </div>
+
+        <img *ngIf="element.statutSMS == 'READY'" src="assets/sms_ready1.png" width="30">
+        <img *ngIf="element.statutSMS == 'SENT'" src="assets/sms_sent.png" width="35">
+        <img *ngIf="element.statutSMS == 'FAILED'" src="assets/sms_not_received.png" width="35">
+      </td>
+    </ng-container>
+
+
+    <!-- ID Column -->
+    <ng-container matColumnDef="idPrisoner">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;"> عدد المذكرة </th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;"> {{ element.idPrisoner }} </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="fullName">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;"> الإسم الرباعي </th>
+      <td mat-cell *matCellDef="let element" (click)="navigateToVisitorsAssign(element.idPrisoner, 25)"
+        style="text-align: center;">
+        {{ element.firstName + ' ' + element.fatherName + ' ' + element.grandFatherName + ' ' + element.lastName }}
+      </td>
+    </ng-container>
+
+    <!-- dateEvent Column 
+      <ng-container matColumnDef="eventDate">
+        <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;"> بتاريخ </th>
+        <td mat-cell *matCellDef="let element" (click)="navigateToVisitorsAssign(element.idPrisoner, 25)" style="text-align: center;">
+          {{ element.eventDate }}
+        </td>
+      </ng-container>-->
+
+
+    <!-- Residence Column 
+      <ng-container matColumnDef="statutResidance">
+        <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;"> الوضعية </th>
+        <td mat-cell *matCellDef="let element" (click)="navigateToVisitorsAssign(element.idPrisoner, type)" style="text-align: center;">
+          <ng-container *ngIf="element.statutResidance == 'E'">
+            داخلون
+          </ng-container>
+          <ng-container *ngIf="element.statutResidance == 'M'">
+            نفل
+          </ng-container>
+          <ng-container *ngIf="element.statutResidance == 'L'">
+            سراح
+          </ng-container>
+        </td>
+      </ng-container> -->
+
+    <!-- Visitors Column -->
+    <ng-container matColumnDef="visitors">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;"> الزوار </th>
+      <td mat-cell *matCellDef="let element" (click)="navigateToVisitorsAssign(element.idPrisoner, 25)"
+        style="text-align: center;">
+        <div *ngFor="let visitor of element.visitorsDto">
+          {{ visitor.firstName + ' ' + visitor.fatherName + ' ' + visitor.grandFatherName + ' ' + visitor.lastName }}
+          <span *ngIf="visitor.relationship">{{ '(' + visitor.relationship + ')' }}</span>
+        </div>
+      </td>
+    </ng-container>
+
+    <!-- Day and Time Column -->
+    <ng-container matColumnDef="dayTime">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;"> توقيت الزيارة </th>
+      <td mat-cell *matCellDef="let element" (click)="navigateToVisitorsAssign(element.idPrisoner, 25)"
+        style="text-align: center;">
+        <ng-container *ngIf="element.day && element.time">
+          {{ element.day + ' على الساعة ' + element.time }}
+        </ng-container>
+        <ng-container *ngIf="!element.day || !element.time">
+          <img src="assets/cross.png" width="25">
+        </ng-container>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+  <mat-paginator class="paginator" [pageSizeOptions]="[10, 15, 20]" showFirstLastButtons></mat-paginator>
+</section>

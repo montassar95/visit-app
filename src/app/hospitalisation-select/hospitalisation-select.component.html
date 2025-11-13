@@ -1,0 +1,67 @@
+<form [formGroup]="dateForm" class="form-modern" (ngSubmit)="onSubmit()">
+
+
+    <!-- Informations personnelles -->
+    <div class="form-row">
+        <!-- Sélection prison -->
+        <div class="form-group">
+            <label>
+                <i class="material-icons icon-animate">apartment</i> السجن
+                <span class="badge info-badge">مطلوب</span>
+            </label>
+            <select id="prison" name="prison" formControlName="prison" required>
+                <option *ngFor="let prison of prisons" [ngValue]="prison">{{ prison.name }}</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <i class="material-icons icon-animate">description</i> عدد المذكرة
+                <span class="badge warning-badge">!</span>
+            </label>
+            <input type="text" id="idPrisoner" formControlName="idPrisoner" placeholder="ادخل عدد المذكرة">
+        </div>
+
+        <div class="form-group">
+            <label>
+                <i class="material-icons icon-animate">badge</i> عدد الإيقاف
+                <span class="badge new-badge">ecro</span>
+            </label>
+            <input type="text" id="numeroEcrou" formControlName="numeroEcrou" placeholder="ادخل عدد الإيقاف">
+        </div>
+    </div>
+    <br>
+    <div class="form-row">
+        <div class="form-group">
+            <label>
+                <i class="material-icons icon-animate">person</i> الاسم
+                <span class="badge success-badge">✔</span>
+            </label>
+            <input type="text" id="nom" formControlName="nom" placeholder="ادخل الاسم">
+        </div>
+
+        <div class="form-group">
+            <label>
+                <i class="material-icons icon-animate">group</i> اسم الأب
+                <span class="badge active-badge">مهم</span>
+            </label>
+            <input type="text" id="nomPere" formControlName="nomPere" placeholder="ادخل اسم الأب">
+        </div>
+
+        <div class="form-group">
+            <label>
+                <i class="material-icons icon-animate">face</i> اللقب
+                <span class="badge info-badge">مطلوب</span>
+            </label>
+            <input type="text" id="prenom" formControlName="prenom" placeholder="ادخل اللقب">
+        </div>
+    </div>
+
+    <!-- Bouton rechercher -->
+    <div class="form-actions">
+        <button type="submit" [disabled]="dateForm.invalid">
+            <i class="material-icons icon-submit">search</i> بحث
+        </button>
+    </div>
+
+</form>

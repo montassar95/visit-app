@@ -1,0 +1,72 @@
+<br><br><br><br>
+
+<h1>التصرف في الحسابات</h1>
+
+<form [formGroup]="userForm" (ngSubmit)="submitUser()">
+  
+  <mat-card style="border-color: rgb(63, 138, 181, 0.4); border-style: solid; border-radius: 30px; width: 90%; margin-right: 3%;">
+    
+    <ng-container formArrayName="usersList">
+      <section *ngFor="let user of usersList.controls; let i = index;">
+          <div style="border-color: rgba(63, 177, 181, 0.4); border-style: solid; padding: 2%;" [formGroup]="user">
+            <mat-form-field appearance="fill" style="margin-left: 3%;">
+                <mat-label>الوحدة</mat-label>
+                <mat-select formControlName="prison">
+                  <mat-option *ngFor="let prison of listePrison" [value]="prison">
+                    {{prison.name}}
+                  </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" style="margin-left: 3%;">
+                <mat-label>نوع الحساب</mat-label>
+                <mat-select formControlName="role">
+                  <mat-option *ngFor="let r of rolesList" [(value)]="r">
+                    {{r.label}}
+                  </mat-option>
+                </mat-select>
+            </mat-form-field>
+            
+            <br>
+            <span style="display:inline-flexbox;">
+                <mat-form-field style="margin-left: 3%;">
+                   <input type="text" matInput placeholder="إسم المستخدم" formControlName="userName">
+                </mat-form-field>
+                
+                <mat-form-field style="margin-left: 3%;">
+                   <input type="text" matInput placeholder="الإسم" formControlName="userFirstName">
+                </mat-form-field>
+
+                <mat-form-field style="margin-left: 3%;">
+                    <input type="text" matInput placeholder="اللقب" formControlName="userLastName">
+                 </mat-form-field>
+            </span>
+
+            <span style="display:inline-flexbox;">
+                <mat-form-field style="margin-left: 3%;">
+                   <input type="password" matInput placeholder="كلمة العبور" formControlName="userPassword1">
+                </mat-form-field>
+                
+                <mat-form-field style="margin-left: 3%;">
+                   <input type="password" matInput placeholder="التثبت من كلمة العبور" formControlName="userPassword2">
+                </mat-form-field>
+            </span>
+            
+            <div class="pointerSpan">
+              <button type="button" (click)="removeUser(i)" class="remove-visitor-button">حذف</button>
+            </div>
+              
+              
+          </div>
+
+        </section>
+    </ng-container>
+
+    <br>
+    <button type="button" (click)="addUser()" class="add-visitor-button">إضافة حساب</button>
+    <br><br><button type="submit" class="save-button" [disabled]="userForm.invalid">تسجيل</button>
+  
+  </mat-card>
+</form>
+    
+     

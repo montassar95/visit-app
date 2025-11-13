@@ -1,0 +1,204 @@
+/* === Fond général === */
+.form-background {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.603);
+    margin-bottom: 20px;
+    direction: rtl;
+
+
+}
+
+/* === Ligne sécurité === */
+.security-row {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+}
+
+.security-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.security-group label {
+    font-weight: bold;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.security-group select {
+    width: 180px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    text-align: right;
+    direction: rtl;
+    transition: all 0.2s ease-in-out;
+}
+
+.security-group select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* Radios Oui/Non */
+.radio-group {
+    display: flex;
+    gap: 10px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+/* Alignement spécifique pour le champ notification */
+.wants-notif {
+    margin-left: auto;
+}
+
+/* Radios */
+.radio-group {
+    display: flex;
+    gap: 10px;
+}
+
+.radio-group input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #007bff;
+    cursor: pointer;
+}
+
+/* === Section visiteurs === */
+.gestion-section {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 20px 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+}
+
+.title-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.title-header h3 {
+    font-size: 24px;
+    color: #007bff;
+}
+
+.refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 18px;
+    padding: 8px 15px;
+}
+
+/* Formulaire visiteurs */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.form-group {
+    flex: 1 1 22%;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 6px;
+    text-align: right;
+}
+
+.form-group input,
+.form-group select {
+    padding: 8px 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* Table visiteurs */
+.affiche-table {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-top: 20px;
+}
+
+.affiche-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.affiche-table th,
+.affiche-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+.affiche-table th {
+    background-color: #3f9afb;
+    color: #fff;
+}
+
+/* Boutons */
+.btn {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}

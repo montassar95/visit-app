@@ -1,0 +1,165 @@
+<app-prisoner-info [prisonerForm]="prisonerForm" [photo]="photo" [isLoading]="isLoading" [hasError]="hasError">
+</app-prisoner-info>
+
+<div *ngIf="prisonerForm && !isLoading && !hasError" class="gestion-section" dir="rtl">
+
+    <!-- === Header === -->
+    <div class="header-panel">
+        <h2>تعيين غرف المساجين</h2>
+        <button class="exit-btn" (click)="exit()">خروج</button>
+    </div>
+
+    <!-- === Formulaire === -->
+<div class="card-form">
+    <form [formGroup]="roomForm" (ngSubmit)="saveAssignment()" class="horizontal-form">
+
+        <div class="form-grid">
+
+            <!-- Sélection du prison -->
+            <div class="form-group" *ngIf="prisons.length">
+                <label>السجن</label>
+                <select formControlName="prison">
+                    <option value="">اختر السجن</option>
+                    <option *ngFor="let p of prisons" [value]="p.id">{{ p.name }}</option>
+                </select>
+            </div>
+
+            <!-- Type de mouvement -->
+            <div class="form-group">
+  <label>نوع الحركة</label>
+  <select formControlName="reason" (change)="onReasonChange($event)">
+    <option value="">اختر الحركة</option>
+    <option *ngFor="let r of reasons" [value]="r.id">
+      <span >
+        {{ r.libelle }}
+        <span *ngIf="r.typeMouvement">🛈</span>
+      </span>
+    </option>
+  </select>
+</div>
+
+
+            <!-- Date de la nouvelle affectation -->
+            <div class="form-group">
+                <label>تاريخ الحركة</label>
+                <input type="date" formControlName="startDate" />
+            </div>
+
+            <!-- Catégorie du prisonnier -->
+            <!-- <div class="form-group">
+                <label>تصنيف السجين</label>
+                <select formControlName="category">
+                    <option value="">اختر التصنيف</option>
+                    <option *ngFor="let c of categories" [value]="c.id">{{ c.label }}</option>
+                </select>
+            </div> -->
+
+            <!-- Affichage conditionnel des lieux -->
+            <ng-container *ngIf="showLocationFields">
+                <div class="form-group" *ngIf="showCenterSelect">
+                    <label>المركز</label>
+                    <select formControlName="center">
+                        <option value="">اختر المركز</option>
+                        <option *ngFor="let c of centres" [value]="c.id">{{ c.name }}</option>
+                    </select>
+                </div>
+
+                <div class="form-group" *ngIf="showComplexSelect">
+                    <label>المجمع</label>
+                    <select formControlName="complex">
+                        <option value="">اختر المجمع</option>
+                        <option *ngFor="let c of complexes" [value]="c.id">{{ c.name }}</option>
+                    </select>
+                </div>
+
+                <div class="form-group" *ngIf="showPavilionSelect">
+                    <label>الجناح</label>
+                    <select formControlName="pavilion">
+                        <option value="">اختر الجناح</option>
+                        <option *ngFor="let p of pavilions" [value]="p.id">{{ p.name }}</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الغرفة</label>
+                    <select formControlName="room">
+                        <option value="">اختر الغرفة</option>
+                        <option *ngFor="let r of rooms" [value]="r.id">{{ r.name }}</option>
+                    </select>
+                </div>
+            </ng-container>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success" *ngIf="!editingAssignment">حفظ</button>
+            <button type="submit" class="btn btn-primary" *ngIf="editingAssignment">تعديل</button>
+            <button type="button" class="btn btn-secondary" (click)="resetForm()">إلغاء</button>
+        </div>
+
+    </form>
+</div>
+
+
+    <!-- === Tableau === -->
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ع/ر</th>
+                    <th>السجن</th>
+                    <th>المركز</th>
+                    <th>المجمع</th>
+                    <th>الجناح</th>
+                    <th>الغرفة</th>
+                    <!-- <th>التصنيف</th> -->
+                    <th>دخول </th>
+                    <th>خروج</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let a of assignments; let i = index" class="affectation-row"
+                    [style.background-color]="rowColors[i]">
+
+                    <td>{{  i + 1}}</td>
+                    <td>{{ a.namePrison }}</td>
+                    <td>{{ a.centreName }}</td>
+                    <td>{{ a.complexeName }}</td>
+                    <td>{{ a.pavillonName }}</td>
+                    <td>{{ a.chambreName }}</td>
+
+                    <!-- <td><span class="badge badge-category">{{ a.prisonerCategoryLabel }}</span></td> -->
+                    <td>
+                        <span *ngIf="i == 0" class="badge badge-reason">{{ a.raisonAffectationLabel  }}  {{  a.startDate | date:'yyyy/MM/dd'}}</span>
+                    <span *ngIf="i !== 0" class="badge badge-ended">{{ a.raisonAffectationLabel }} {{ a.startDate |
+                        date:'yyyy/MM/dd'}}</span>
+                    </td>
+
+                    <td><span class="badge badge-reason">{{ a.raisonFermerLabel}}  {{a.endDate | date:'yyyy/MM/dd' || '---' }}</span> </td>
+                   
+                    <td>
+                        <span [ngClass]="!a.endDate ? 'badge-active' : 'badge-ended'">
+                            {{ !a.endDate ? 'مقيم' : 'منتهي' }}
+                        </span>
+                    </td>
+
+                    <td class="action-buttons">
+                        <button (click)="editAssignment(a)" class="btn-icon edit" title="تعديل">
+                            <span class="material-icons">edit</span>
+                        </button>
+                        <button (click)="deleteAssignment(a)" class="btn-icon delete" title="حذف">
+                            <span class="material-icons">delete</span>
+                        </button>
+                    </td>
+                </tr>
+
+                <tr *ngIf="assignments?.length === 0">
+                    <td colspan="11" class="no-data">لا توجد تعيينات</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,245 @@
+/* === Container principal === */
+.dashboard-container {
+    padding: 30px;
+    font-family: "Tajawal", sans-serif;
+    background: #f4f7fb;
+   // min-height: 100vh;
+    transition: background 0.3s ease;
+}
+
+/* === Header === */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.header .title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.title-icon {
+    font-size: 30px;
+    color: #1877f2;
+}
+
+.badge-important {
+    background: #ef4444;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 18px;
+}
+ 
+
+/* === Grid des cartes === */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+/* === Carte === */
+.card-item {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(.25, .8, .25, 1);
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-item.single {
+    background: #e5e7eb;
+    color: #555;
+    cursor: default;
+}
+
+.card-item:hover:not(.single) {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-item.selected {
+    transform: translateY(-20px) scale(1.08);
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+    border-top: 6px solid #f59e0b;
+}
+
+/* === Icone === */
+.icon {
+    
+    margin-bottom: 15px;
+    color: #3b82f6;
+    transition: transform 0.3s, color 0.3s;
+}
+.icon i {
+    font-size: 65px !important;
+    line-height: 1;
+}
+.card-item:hover .icon:not(.single) {
+    transform: scale(1.3) rotate(-10deg);
+    color: #f59e0b;
+}
+
+/* === Nom de la carte === */
+.name {
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #1e293b;
+}
+
+.name .prefix-prison {
+    font-weight: 600;
+    color: blue;
+}
+
+.name .prefix-centre {
+    font-weight: 600;
+    color: green;
+}
+/* === Total === */
+.total {
+    display: block;
+        /* pour forcer l'affichage vertical */
+        font-weight: 700;
+        font-size: 16px;
+        color: #fff;
+        background: #4f46e5;
+        border-radius: 50px;
+        padding: 12px 24px;
+        margin-bottom: 10px;
+        /* espace entre chaque .total */
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    // animation: pulse 3s infinite alternate;
+    // transition: all 0.3s;
+}
+
+.total:hover:not(.single) {
+    transform: scale(1.15);
+    background: linear-gradient(135deg, #4f46e5, #10b981);
+}
+
+/* === Animations === */
+.animated-number {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 700;
+    animation: countUp 3s ease-out forwards;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes countUp {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* === Couleurs par niveau === */
+.card-item.prison {
+    border-top: 6px solid #3b82f6;
+}
+
+.card-item.centre {
+    border-top: 6px solid #bba783;
+}
+
+.card-item.complexe {
+    border-top: 6px solid #6394a1;
+}
+
+.card-item.pavillon {
+    border-top: 6px solid #C77B61;
+}
+
+.card-item.chambre {
+    border-top: 6px solid #525F70;
+}
+
+
+
+
+
+
+
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.nav-item {
+  cursor: pointer;
+  color: #007bff;
+}
+
+.nav-item:hover {
+  text-decoration: underline;
+}
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.nav-text {
+  font-weight: 500;
+}
+ 
+
+
+.date-input {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 18px;
+    font-family: "Tajawal", sans-serif;
+    direction: rtl;
+    margin-left: 15px;
+    /* petit espace entre la date et le texte */
+    cursor: pointer;
+    background-color: #fff;
+    transition: box-shadow 0.3s ease;
+}
+
+.date-input:hover,
+.date-input:focus {
+    box-shadow: 0 0 8px rgba(79, 70, 229, 0.4);
+    border-color: #4f46e5;
+    outline: none;
+}

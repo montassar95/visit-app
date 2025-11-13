@@ -1,0 +1,54 @@
+<div class="calendar-container" dir="rtl">
+
+  <!-- Filtres -->
+  <div class="filters">
+    <label for="centre">المركز:</label>
+    <select id="centre" [(ngModel)]="selectedCentre" (change)="onCentreChange()">
+      <option [ngValue]="null">-- اختر مركز --</option>
+      <option *ngFor="let centre of centres" [ngValue]="centre.id">{{ centre.name }}</option>
+    </select>
+
+    <label for="salle">القاعة:</label>
+    <select id="salle" [(ngModel)]="selectedSalle" [disabled]="!salles.length" (change)="onSalleChange()">
+      <option [ngValue]="null">-- اختر قاعة --</option>
+      <option *ngFor="let salle of salles" [ngValue]="salle.id">{{ salle.name }}</option>
+    </select>
+
+      <!-- Message -->
+      <div *ngIf="!selectedSalle" class="no-salle-message">
+        <p>يرجى اختيار القاعة أولاً لرؤية التقويم.</p>
+      </div>
+  </div>
+
+  <!-- Tableau calendrier (toujours affiché) -->
+  <div class="calendar-wrapper" [class.disabled]="!selectedSalle">
+    <table class="calendar-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>الإثنين</th>
+          <th>الثلاثاء</th>
+          <th>الأربعاء</th>
+          <th>الخميس</th>
+          <th>الجمعة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let timeSlot of timeSlots; let i = index">
+          <tr>
+            <td class="time-slot">{{ timeSlot }}</td>
+            <td *ngFor="let day of days; let j = index" class="cell" [ngClass]="getCellStyle(i, j)"
+              (click)="onCellClick(day, timeSlot)">
+              <div *ngIf="cellValues && cellValues[i] && cellValues[i][j] != 0" class="cell-value">
+                {{ cellValues[i][j] }}
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+
+
+</div>

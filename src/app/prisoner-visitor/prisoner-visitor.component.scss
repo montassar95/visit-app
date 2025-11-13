@@ -1,0 +1,298 @@
+/* === CONTAINER === */
+.visitor-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: fadeInContainer 0.5s ease forwards;
+}
+
+@keyframes fadeInContainer {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* === CARTES VISITEURS === */
+.visitor-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInCard 0.5s ease forwards;
+}
+
+/* Delay dynamique possible via Angular ngStyle ou nth-child */
+.visitor-card:nth-child(1) { animation-delay: 0.1s; }
+.visitor-card:nth-child(2) { animation-delay: 0.2s; }
+.visitor-card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInCard {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.visitor-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* === FORMULAIRE === */
+.visitor-form {
+  max-width: 1600px;
+  margin: 20px auto;
+  padding: 30px 40px;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  font-family: 'Arial', sans-serif;
+  transition: all 0.3s;
+}
+
+h2 {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+.visitor-card {
+  border: 1px solid #e6e6e6;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: #fafafa;
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+
+.visitor-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Rows */
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.row-names {
+  flex-wrap: wrap;
+}
+
+.row-contact {
+  margin-top: 8px;
+}
+
+/* Inputs/selects */
+.visitor-input {
+  flex: 1 1 180px;
+  padding: 8px 10px;
+  border: 2px solid #afafaf;
+  border-radius: 6px;
+  font-size: 15px;
+  text-align: right;
+  /* important for Arabic RTL */
+}
+
+.visitor-input:focus {
+  outline: none;
+  box-shadow: 0 0 6px rgba(25, 118, 210, 0.12);
+  border-color: #1976d2;
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+
+/* === PHOTO DE PROFIL === */
+.profile-photo {
+  flex: 0 0 auto;
+}
+
+.profile-img-card3 {
+  width: 220px;
+  height: 280px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* === INFO CARDS === */
+.info-card {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+.info-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.info-label {
+  font-weight: bold;
+  color: #444;
+}
+
+.info-value {
+  font-weight: bold;
+}
+
+/* === COULEURS === */
+.primary { color: #2e28a7; }
+.success { color: #28a745; }
+.danger  { color: #dc3545; }
+.blue    { color: #007bff; }
+.orange  { color: #dea700; }
+.green   { color: #28a745; }
+.muted   { color: #6c757d; }
+.purple  { color: #8647d4; }
+
+/* === NOMS === */
+.name-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* === BOUTONS === */
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary { background: #007bff; color: #fff; }
+.btn-success { background: #35be5e; color: #fff; }
+.btn-danger  { background: #ff3b3b; color: #fff; }
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* === FORM ACTIONS === */
+.form-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* === CALENDAR ICON === */
+.calendar-icon {
+  width: 32px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+/* === MESSAGES === */
+.loading {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.error-msg {
+  color: red;
+  text-align: center;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #555;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.visitor-list {
+  list-style: none;
+  /* Supprime les puces */
+  padding: 0;
+  margin: 0;
+  max-width: 600px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.visitor-list li {
+  padding: 12px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.3s, transform 0.2s;
+  cursor: default;
+}
+
+.visitor-list li:last-child {
+  border-bottom: none;
+  /* Supprime la bordure du dernier élément */
+}
+
+.visitor-list li:hover {
+  background-color: #e8f0fe;
+  transform: translateX(5px);
+}
+
+.empty-msg {
+  color: #888;
+  font-size: 14px;
+  text-align: center;
+  padding: 20px 0;
+}

@@ -1,0 +1,25 @@
+/* day-cards.component.css */
+
+.card-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin: 20px;
+}
+
+.day-card {
+  width: 250px;
+  margin: 10px;
+  color: white; /* Set text color to white for better visibility */
+  cursor: pointer;
+}
+
+.mat-card-title {
+    font-size: 1.5em; /* Adjust the font size for the title */
+    font-weight: bold;
+}
+
+.mat-card-content {
+  font-size: 1.2em; /* Adjust the font size for the content */
+}
+  

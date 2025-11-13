@@ -1,0 +1,95 @@
+<div class="main" dir="rtl">
+    <h2>إدارة السجون والمراكز</h2>
+    <p class="message" *ngIf="message">{{ message }}</p>
+
+    <!-- 🔹 Regrouper les 3 premières sections sur une même ligne -->
+    <div class="row-sections">
+        <!-- PRISONS -->
+        <div class="section small">
+            <h3>السجون</h3>
+            <div class="input-group">
+                <input [(ngModel)]="newPrison.name" placeholder="اسم السجن" />
+                <button (click)="addPrison()">إضافة</button>
+            </div>
+            <ul>
+                <li *ngFor="let p of prisons" [class.active]="p === selectedPrison" (click)="selectPrison(p)">
+                    {{ p.name }}
+                    <button class="delete" (click)="deletePrison(p.id); $event.stopPropagation()">x</button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- CENTRES -->
+        <div *ngIf="selectedPrison" class="section small">
+            <h3>المراكز التابعة لـ {{ selectedPrison.name }}</h3>
+            <div class="input-group">
+                <input [(ngModel)]="newCentre.name" placeholder="اسم المركز" />
+                <button (click)="addCentre()">إضافة</button>
+            </div>
+            <ul>
+                <li *ngFor="let c of centres" [class.active]="c === selectedCentre" (click)="selectCentre(c)">
+                    {{ c.name }}
+                    <button class="delete" (click)="deleteCentre(c.id); $event.stopPropagation()">x</button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- COMPLEXES -->
+        <div *ngIf="selectedCentre" class="section small">
+            <h3>المجمعات التابعة لـ {{ selectedCentre.name }}</h3>
+            <div class="input-group">
+                <input [(ngModel)]="newComplexe.name" placeholder="اسم المجمع" />
+                <button (click)="addComplexe()">إضافة</button>
+            </div>
+            <ul>
+                <li *ngFor="let x of complexes" [class.active]="x === selectedComplexe" (click)="selectComplexe(x)">
+                    {{ x.name }}
+                    <button class="delete" (click)="deleteComplexe(x.id); $event.stopPropagation()">x</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+        <div class="row-sections">
+<!-- PAVILLONS -->
+
+<div *ngIf="selectedComplexe" class="section small">
+    <h3>الأجنحة التابعة لـ {{ selectedComplexe.name }}</h3>
+    <div class="input-group">
+        <input [(ngModel)]="newPavillon.name" placeholder="اسم الجناح" />
+        <button (click)="addPavillon()">إضافة</button>
+    </div>
+    <ul>
+        <li *ngFor="let p of pavillons" [class.active]="p === selectedPavillon" (click)="selectPavillon(p)">
+            {{ p.name }}
+            <button class="delete" (click)="deletePavillon(p.id); $event.stopPropagation()">x</button>
+        </li>
+    </ul>
+</div>
+
+<!-- CHAMBRES -->
+<div *ngIf="selectedPavillon" class="section small">
+    <h3>الغرف التابعة لـ {{ selectedPavillon.name }}</h3>
+    <div class="input-group">
+        <input [(ngModel)]="newChambre.name" placeholder="اسم الغرفة" />
+        <select [(ngModel)]="newChambre.type">
+            <option value="">-- نوع الغرفة --</option>
+            <option *ngFor="let t of typesChambre" [value]="t">{{ t }}</option>
+        </select>
+        <input type="number" [(ngModel)]="newChambre.capacite" placeholder="الطاقة الاستيعابية" />
+        <button (click)="addChambre()">إضافة</button>
+    </div>
+    <ul>
+        <li *ngFor="let ch of chambres">
+            <div>
+                <strong>{{ ch.name }}</strong> - نوع: {{ ch.type }} - طاقة الاستيعاب: {{ ch.capacite }}
+            </div>
+            <button class="delete" (click)="deleteChambre(ch.id)">x</button>
+        </li>
+    </ul>
+</div>
+
+        </div>
+ 
+</div>

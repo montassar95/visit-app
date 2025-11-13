@@ -1,0 +1,250 @@
+/* Wrapper avec fond pour le formulaire */
+.form-background {
+    background: #f9fafb;
+    /* couleur claire, changez selon vos goûts */
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.603);
+    margin-bottom: 20px;
+}
+
+
+
+/* ==================== Section sanctions ==================== */
+.gestion-section {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 20px 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+
+    .title-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        h3 {
+            font-size: 24px;
+            color: #007bff;
+            margin: 0;
+        }
+
+        .refresh-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 18px;
+            padding: 8px 15px;
+
+            .material-icons.spin {
+                animation: spin 1s linear infinite;
+            }
+        }
+    }
+
+    form {
+        margin-bottom: 20px;
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px; // déjà défini pour l'espace horizontal
+            margin-bottom: 12px; // <-- ajoute un petit espace entre les form-row
+
+            .form-group {
+                flex: 1 1 200px;
+                display: flex; // <-- pour mettre label et input côte à côte
+                align-items: center; // aligner verticalement
+
+                label {
+                    font-weight: bold;
+                    font-size: 16px;
+                    color: #333;
+                    margin-right: 10px; // <-- espace entre label et champ
+                    margin-bottom: 0; // supprime le margin-bottom pour pas casser l'alignement
+                    width: 120px; // fixe la largeur du label (ajuster selon besoin)
+                    text-align: right; // optionnel, texte aligné à droit
+                }
+
+                select,
+                input[type="date"],
+                input[type="text"],
+                input[type="number"] {
+                    flex: 1; // prend le reste de la ligne
+                    padding: 8px 10px;
+                    font-size: 16px;
+                    border-radius: 8px;
+                    border: 1px solid #ccc;
+                    outline: none;
+                    transition: all 0.25s;
+
+                    &:focus {
+                        border-color: #007bff;
+                        box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+                    }
+                }
+            }
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+
+            &.btn-success {
+                background-color: #28a745;
+                color: #fff;
+
+                &:hover:not(:disabled) {
+                    background-color: #218838;
+                }
+            }
+
+            &.btn-primary {
+                background-color: #007bff;
+                color: #fff;
+
+                &:hover:not(:disabled) {
+                    background-color: #0069d9;
+                }
+            }
+
+            &.btn-warning {
+                background-color: #ffc107;
+                color: #333;
+
+                &:hover:not(:disabled) {
+                    background-color: #e0a800;
+                }
+            }
+
+            &.btn-danger {
+                background-color: #dc3545;
+                color: #fff;
+
+                &:hover:not(:disabled) {
+                    background-color: #c82333;
+                }
+            }
+        }
+    }
+
+    .error-msg {
+        color: #f44336;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 10px;
+        animation: shake 0.5s;
+    }
+}
+
+
+/* ==================== Tableau des hospitalisations ==================== */
+.affiche-table {
+    max-width: 100%;
+    margin: 20px auto;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    max-height: 400px;
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+            font-size: 18px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3f9afb;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        td .btn {
+            padding: 5px 12px;
+            font-size: 16px;
+        }
+    }
+}
+/* ==================== Responsive ==================== */
+@media screen and (max-width: 1024px) {
+    .gestion-section .form-row {
+        flex-direction: column;
+    }
+
+    .affiche-table table {
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+ 
+ /* ==================== Badge hospitalisé ==================== */
+ .still-in-alerte {
+     color: #ff0713;
+     font-weight: bold;
+     font-size: 20px;
+     animation: pulse-text 1.2s infinite;
+ }
+
+ /* ==================== Animations ==================== */
+ @keyframes pulse-text {
+
+     0%,
+     100% {
+         transform: scale(1);
+         opacity: 1;
+     }
+
+     50% {
+         transform: scale(1.8);
+         opacity: 0.5;
+     }
+ }
+
+ @keyframes shake {
+
+     0%,
+     100% {
+         transform: translateX(0);
+     }
+
+     25% {
+         transform: translateX(-5px);
+     }
+
+     50% {
+         transform: translateX(5px);
+     }
+
+     75% {
+         transform: translateX(-5px);
+     }
+ }
+
+ @keyframes spin {
+     0% {
+         transform: rotate(0deg);
+     }
+
+     100% {
+         transform: rotate(360deg);
+     }
+ }

@@ -1,0 +1,69 @@
+<div class="print-container" id="print-section" dir="rtl">
+    <!-- Tableau du document -->
+    <table class="notification-table" border="5">
+        <!-- Première ligne avec 3 colonnes spécifiques -->
+        <tr>
+            <td>عدد : ____________</td>
+            <td>
+                <h2>برقيــــــــــــــــــــــــــة</h2>
+            </td>
+            <td>     </td>
+        </tr>
+
+        <!-- Ligne avec texte sur plusieurs lignes -->
+        <tr>
+            <td>ركن خاص بمصالح المخابرات</td>
+            <td>
+                أولويات متالقة<br>
+                أكيد<br>
+                أكيد جدا
+            </td>
+            <td>
+                سري مطلق<br>
+                سيري<br>
+                عادي
+            </td>
+        </tr>
+
+        <tr>
+            <td> المرسل مدير سجن    </td>
+            <td>
+                التاريخ والساعة
+            </td>
+            <td>
+                
+            </td>
+        </tr>
+
+    
+
+        <tr>
+            <td colspan="3">
+            المرسل إليهم السادة
+                <br>
+              :{{ center }}  للإحاطة مدير منطقة
+                <br>
+               :{{ zone }} للتعهد مدير مركز
+                إلى السادة : {{ zone }} / {{ center }}
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="3" style="height:80px; vertical-align:top;">
+            المرغوب إعلام عائلات السجين :
+                <strong>{{ prisoner?.firstName }} {{ prisoner?.fatherName }} {{ prisoner?.grandFatherName }} {{
+                    prisoner?.lastName }}</strong>
+                    القاطن ب-
+                    <strong>{{ prisoner?.adress  }}</strong>
+                    <br>
+                أن المعني بالأمر متواجد بسجن {{ prisoner?.namePrison }} وحثهم على زياتيه        .<br>
+                
+            </td>
+        </tr>
+
+         
+    </table>
+
+    <!-- Bouton pour imprimer -->
+    <button class="print-btn" (click)="printPage()">🖨️ طباعة الإعلام</button>
+</div>

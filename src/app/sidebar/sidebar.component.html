@@ -1,0 +1,110 @@
+<!-- HEADER -->
+<div class="header"> <label for="openSidebarMenu" class="sidebarIconToggle">
+    <div class="spinner diagonal part-1"></div>
+    <div class="spinner horizontal"></div>
+    <div class="spinner diagonal part-2"></div>
+  </label> <a routerLink="/login"> <img src="assets/logout1.png" width="35"
+      style="margin-left: 25px; margin-top: 15px; cursor: pointer;"> </a> </div> <!-- HAMBURGER TOGGLE --> <input
+  type="checkbox" class="openSidebarMenu" id="openSidebarMenu" [formControl]="isSidebarOpen"> <!-- SIDEBAR MENU -->
+<div id="sidebarMenu">
+  <div class="sidebar-header">
+    <p class="sidebar-title">سجن منوبة</p> <img src="assets/image.png" class="sidebar-avatar">
+    <!-- <p class="sidebar-username">منتصر الطرابلسي</p> -->
+  </div>
+<ul class="sidebarMenuInner">
+     <li>
+      <a routerLinkActive="active" routerLink="/tunisia" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="material-icons colored-icon" style="color:#3498db;">dashboard_customize</i>
+        <span class="menu-text">الواجهة الرئيسية</span>
+        <span class="badge new">جديد</span>
+      </a>
+    </li>
+  <li>
+    <a routerLinkActive="active" routerLink="/prisonnier-management-room" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#f39c12;">apartment</i>
+      <span class="menu-text">توزيع المساجين على الغرف</span>
+      <span class="badge">12</span>
+    </a>
+  </li> 
+
+    <li>
+    <a routerLinkActive="active" routerLink="/prisonnier-depot/nouveau" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#e74c3c;">note_add</i>
+      <span class="menu-text"> إعلام الذوي بوضعية السجين</span>
+    </a>
+  </li>   
+ <li>
+    <a routerLinkActive="active" routerLink="/prisoners-list/3" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#9b59b6;">event_available</i>
+      <span class="menu-text"> تحديد مواعيد الزيارة للمساجين</span>
+      <span class="badge">5</span>
+    </a>
+  </li>
+      <li>
+    <a routerLinkActive="active" routerLink="/prisonnier-reception" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#1abc9c;">person_add</i>
+      <span class="menu-text"> تسجيل الزيارات  </span>
+    </a>
+  </li> 
+  <li>
+    <a routerLinkActive="active" routerLink="/prisonnier-work" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#34495e;">engineering</i>
+      <span class="menu-text"> إدارة تشغيل السجناء    </span>
+    </a>
+  </li>  
+   <li>
+    <a routerLinkActive="active" routerLink="/prisonnier-sanction" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#e67e22;">gavel</i>
+      <span class="menu-text"> إدارة العقوبات السجناء  </span>
+    </a>
+  </li> 
+   <li>
+    <a routerLinkActive="active" routerLink="/prisonnier-audience" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#8e44ad;">support_agent</i>
+      <span class="menu-text"> تنظيم ومتابعة جلسات السجناء  </span>
+    </a>
+  </li> 
+    <li>
+    <a routerLinkActive="active" routerLink="/prisonnier-hospitalisation" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#e74c3c;">local_hospital</i>
+      <span class="menu-text"> متابعة السجناء بالمستشفيات  </span>
+    </a>
+  </li>  
+  <li>
+    <a routerLinkActive="active" routerLink="/confirmation-list/0" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#2ecc71;">check_circle_outline</i>
+      <span class="menu-text">المصادقة على الإرساليات</span>
+      <span class="badge new">جديد</span>
+    </a>
+  </li>
+  <li>
+    <a routerLinkActive="active" routerLink="/confirmation-list/1" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="material-icons colored-icon" style="color:#f1c40f;">hourglass_top</i>
+      <span class="menu-text">متابعة وضعية الإرساليات</span>
+    </a>
+  </li>
+  
+
+    
+   <li class="has-submenu">
+    <div class="submenu-title" (click)="toggleSubMenu('settings')">
+      إدارة الإعدادات
+      <i class="material-icons arrow-icon">keyboard_arrow_down</i>
+    </div>
+    <ul [class.open]="openSettings">
+      <li>
+        <a routerLinkActive="active" routerLink="/gestion-chambre" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="material-icons colored-icon" style="color:#16a085;">meeting_room</i>
+          الغرف
+        </a>
+      </li>
+      <li>
+        <a routerLinkActive="active" routerLink="/gestion-security-zone" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="material-icons colored-icon" style="color:#c0392b;">security</i>
+          المراكز والمناطق الأمنية
+        </a>
+      </li>
+    </ul>
+  </li>    
+</ul>
+</div>

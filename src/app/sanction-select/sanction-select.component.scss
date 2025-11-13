@@ -1,0 +1,260 @@
+$form-bg: #f9fafc;
+$form-accent: #007bff;
+$badge-new: #ff3d00;
+$badge-success: #28a745;
+$badge-warning: #ff9800;
+$badge-info: #17a2b8;
+$badge-active: #8e44ad;
+
+.form-modern {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 40px 35px;
+    background: linear-gradient(145deg, $form-bg, #e8ebf0);
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+    font-family: 'Arial', sans-serif;
+    direction: rtl;
+    transition: all 0.4s ease;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.form-group {
+    flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+    }
+
+    label {
+        font-weight: 600;
+        font-size: 18px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #333;
+    }
+
+    .icon-animate {
+        font-size: 22px;
+        color: $form-accent;
+        animation: icon-pop 1s infinite alternate;
+    }
+
+    select,
+    input[type="text"],
+    input[type="time"],
+    input[type="date"] {
+        padding: 12px 16px;
+        font-size: 17px;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: all 0.4s ease;
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06);
+
+        &:focus {
+            border-color: $form-accent;
+            box-shadow: 0 0 12px rgba($form-accent, 0.25);
+        }
+    }
+}
+
+@keyframes icon-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .badge-radio {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 1px solid transparent;
+
+        &:hover {
+            background-color: #f0f4ff;
+            transform: translateY(-2px);
+        }
+
+        input[type="radio"] {
+            accent-color: $form-accent;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 13px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 700;
+            animation: badge-bounce 1.2s infinite alternate;
+        }
+
+        .new-badge {
+            background-color: $badge-new;
+        }
+
+        .success-badge {
+            background-color: $badge-success;
+        }
+
+        .warning-badge {
+            background-color: $badge-warning;
+        }
+
+        .info-badge {
+            background-color: $badge-info;
+        }
+
+        .active-badge {
+            background-color: $badge-active;
+        }
+    }
+}
+
+@keyframes badge-bounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+button {
+    width: 100%;
+    background: linear-gradient(90deg, $form-accent, darken($form-accent, 10%));
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.4s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+    i.icon-submit {
+        animation: icon-pop 0.8s infinite alternate-reverse;
+    }
+
+    &:hover:not(:disabled) {
+        background: linear-gradient(90deg, darken($form-accent, 10%), $form-accent);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+        transform: translateY(-2px);
+    }
+
+    &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+}
+
+.form-actions {
+    margin-top: 30px;
+    
+}
+
+@media screen and (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-group {
+        flex: 1 1 100%;
+    }
+
+    .radio-group {
+        flex-direction: column;
+    }
+}
+
+
+$badge-new: #ff3d00;
+$badge-success: #28a745;
+$badge-warning: #ff9800;
+$badge-info: #17a2b8;
+$badge-active: #8e44ad;
+
+/* Styles généraux pour tous les badges */
+.badge {
+    display: inline-block;
+    font-size: 13px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 700;
+    animation: badge-bounce 1.2s infinite alternate;
+}
+
+.new-badge {
+    background-color: $badge-new;
+}
+
+.success-badge {
+    background-color: $badge-success;
+}
+
+.warning-badge {
+    background-color: $badge-warning;
+}
+
+.info-badge {
+    background-color: $badge-info;
+}
+
+.active-badge {
+    background-color: $badge-active;
+}
+
+@keyframes badge-bounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}

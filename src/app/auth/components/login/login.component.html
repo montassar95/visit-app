@@ -1,0 +1,28 @@
+<div class="bg-image"></div>
+<div>
+  <img src="assets/logo_cgpr.png" id="leader" class="leader"/>
+</div>
+
+<div class="bg-text">
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <div class="screen-1">
+      <div class="userName">
+        <label for="userName">إسم المستخدم</label>
+        <div class="sec-2">
+          <input type="text" formControlName="userName" id="userName"/>
+        </div>
+      </div>
+      <div class="password">
+        <label for="password">كلمة العبور</label>
+        <div class="sec-2">
+          <input class="pas" type="password" formControlName="userPassword" id="userPassword"/>
+        </div>
+      </div>
+      <button *ngIf="loginForm.valid" class="login">دخول</button>
+    </div>
+  </form>
+</div>
+
+
+<div *ngIf="showSnackbar" id="snackbar" class="show">..الرجاء التثبت من إسم المستخدم و كلمة العبور</div>
+

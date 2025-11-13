@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  baseApi: 'http://192.168.160.61:8080/api'
+ // baseApi: "http://192.168.100.201:8080/visitBack/api",
 };
 
 /*

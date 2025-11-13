@@ -1,0 +1,143 @@
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+  
+.prison-input {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 18px; 
+  font-weight: bold;
+}
+
+select,
+input[type="time"],
+button {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+   font-size: 18px;
+}
+
+input[type="time"] {
+  text-align: right;
+}
+
+button {
+  background-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0973e3;
+}
+
+
+/* Style the checkboxes */
+input[type="checkbox"] {
+  margin-right: 5px;
+  margin-bottom: 5px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 20px;
+  height: 20px;
+  background-color: #ddd;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  display: inline-block;
+  position: relative;
+  vertical-align: middle; 
+}
+
+input[type="checkbox"]:checked {
+  background-color: #0099ff;
+}
+
+input[type="checkbox"]:checked:after {
+  content: '\2713';
+  font-size: 14px;
+  color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+input[type="checkbox"]:hover {
+    cursor: pointer;
+}
+
+h1 {
+  font-size: 28px;
+  color: #333;
+  margin-top: 20px;
+  text-align: center;
+}
+
+button:disabled {
+    background-color: #ccc; /* Change the background color to a grayish tone */
+    color: #666; /* Change the text color to a darker gray */
+    cursor: not-allowed; /* Change the cursor to indicate it's not clickable */
+}
+
+.day {
+    cursor: pointer;
+}
+
+
+
+
+::ng-deep .mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-thumb {
+  background-color: rgb(50, 170, 118); /*replace with your color*/
+}
+
+::ng-deep .mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-bar {
+    background-color: rgb(113, 226, 147);  /*replace with your color*/
+}
+
+.content {
+  margin-bottom: 20px;
+}
+
+
+
+/* Style for the textarea */
+.content textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 18px;
+  line-height: 1.4;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  resize: vertical; /* Allow vertical resizing of the textarea */
+  height: 100px;
+}
+
+/* Optional: Style for the textarea when it's in focus */
+.content textarea:focus {
+  outline: none;
+  border-color: #4CAF50; /* Change the color as needed */
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.5); /* Change the color and shadow as needed */
+}
+  
+
+/* Make the form responsive */
+@media screen and (max-width: 600px) {
+  form {
+    margin: 10px;
+  }
+}

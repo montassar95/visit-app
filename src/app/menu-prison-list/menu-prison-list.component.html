@@ -1,0 +1,64 @@
+<form [formGroup]="listForm" class="modern-form-inline" (ngSubmit)="onSubmit()">
+
+  <div class="form-row">
+
+    <!-- Prison -->
+    <div class="form-group inline">
+      <label>
+        <i class="material-icons icon">apartment</i> السجن
+      </label>
+      <select formControlName="prison" class="select-input">
+        <option *ngFor="let prison of prisons" [ngValue]="prison">{{ prison.name }}</option>
+      </select>
+      <span class="badge new-badge" *ngIf="prison?.value">جديد</span>
+    </div>
+
+    <!-- Liste type -->
+    <div class="form-group inline">
+      <label>
+        <i class="material-icons icon">list</i> قائمة
+      </label>
+      <select formControlName="listeType" class="select-input">
+        <option value="E">الإيداع</option>
+        <option value="M">النقل</option>
+        <option value="O">الزيارات</option>
+        <option value="L">السراحات</option>
+      </select>
+      <span class="badge success-badge" *ngIf="listeType?.value">✔</span>
+    </div>
+
+    <!-- Statut SMS -->
+    <div class="form-group inline" *ngIf="type == 1">
+      <label>
+        <i class="material-icons icon">send</i> الوضعية
+      </label>
+      <select formControlName="statutSMS" class="select-input">
+        <option value="READY">جاري الإرسال</option>
+        <option value="SENT">المرسلة</option>
+        <option value="FAILED">مشكلة في الإرسال</option>
+      </select>
+      <span class="badge warning-badge" *ngIf="statutSMS?.value">!</span>
+    </div>
+
+    <!-- Date picker -->
+    <div class="form-group inline" *ngIf="statutSMS?.value === 'SENT'">
+      <label>
+        <i class="material-icons icon">date_range</i> من
+      </label>
+      <input type="date" formControlName="from" class="input-date">
+      <label>
+        <i class="material-icons icon">date_range</i> إلى
+      </label>
+      <input type="date" formControlName="to" class="input-date">
+      <span class="badge info-badge">مهم</span>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-group inline submit-btn">
+      <button type="submit" [disabled]="listForm.invalid">
+        <i class="material-icons">search</i> بحث
+      </button>
+    </div>
+
+  </div>
+</form>

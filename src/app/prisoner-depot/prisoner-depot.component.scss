@@ -1,0 +1,206 @@
+/* === Gestion section générale === */
+.gestion-section {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    background: #fefefe;
+    border-radius: 20px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+/* === Form background === */
+.form-background {
+    background: #f4f7fa;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;
+}
+
+/* === Title header === */
+.title-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.title-header h3 {
+    font-size: 26px;
+    color: #0d6efd;
+}
+
+.btn-refresh {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    padding: 8px 16px;
+    background-color: #ffc107;
+    color: #fff;
+    border-radius: 12px;
+}
+
+/* === Formulaire visiteurs === */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    flex: 1 1 22%;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.2);
+}
+
+/* === Boutons === */
+.btn {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-success {
+    background-color: #198754;
+    color: #fff;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* === Table moderne === */
+.affiche-table {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #e1e1e1;
+    margin-top: 20px;
+}
+
+.affiche-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.affiche-table th,
+.affiche-table td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #e1e1e1;
+    font-size: 16px;
+}
+
+.affiche-table th {
+    background-color: #0d6efd;
+    color: #fff;
+    font-weight: 600;
+}
+
+.affiche-table tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* === Empty state === */
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: #adb5bd;
+    font-size: 18px;
+    font-style: italic;
+}
+
+/* === Dialog actions === */
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* Fond du groupe d'onglets */
+mat-tab-group.modern-tab-group ::ng-deep .mat-tab-header {
+    background-color: #f4f7fa;
+    /* Couleur de fond */
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+}
+
+/* Style des labels actifs */
+/* Labels des onglets : taille plus grande */
+mat-tab-group.modern-tab-group ::ng-deep .mat-tab-label {
+    color: #495057;
+    font-weight: 500;
+    font-size: 20px;
+    /* Augmente la taille du texte */
+    padding: 12px 25px;
+    /* Plus d'espace autour du texte */
+    text-transform: none;
+    /* Pour garder le texte normal, pas en majuscules */
+    transition: color 0.3s, font-size 0.3s;
+}
+
+/* Labels actifs : légèrement plus grands et soulignés */
+mat-tab-group.modern-tab-group ::ng-deep .mat-tab-label.mat-tab-label-active {
+    color: #0d6efd;
+    font-weight: 600;
+    font-size: 22px;
+    /* Légèrement plus grand que les inactifs */
+    border-bottom: 3px solid #0d6efd;
+}
+
+/* Effet hover sur tous les labels */
+mat-tab-group.modern-tab-group ::ng-deep .mat-tab-label:hover {
+    color: #0d6efd;
+    font-size: 21px;
+}

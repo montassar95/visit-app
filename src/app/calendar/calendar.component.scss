@@ -1,0 +1,377 @@
+/* Add this to your component's CSS or a global style file */
+
+.calendar-container {
+  font-family: Arial, sans-serif;
+  margin-top: -1%;
+}
+
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid #ccc;
+}
+
+.calendar-table th,
+.calendar-table td {
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #ccc;
+  min-width: 50px;
+}
+
+/* Header cells with background color and bold text */
+.calendar-table th {
+  background-color: #2196F3; /* Blue */
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+/* Stylish time slots */
+.time-slot {
+  background-color: #1e8ee9d4; /* Pink */
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* Colorful cells */
+
+
+.calendar-table tbody tr:nth-child(even) {
+  background-color: #f2f2f2; /* Light gray */
+}
+
+/* Gap cell style */
+.gap-cell {
+   
+  color: #333;
+  font-weight: bold;
+}
+.cell {
+  font-weight: 900;
+  font-size: 18px;
+}
+/* Hover effect for cells */
+.cell:hover {
+  background-color: #22a3ffbb; /* Orange */
+
+  cursor: pointer;
+}
+
+/* Add borders to separate days */
+th.header-cell,
+td.header-cell {
+  border-left: none;
+  border-right: 2px solid #ccc;
+}
+
+/* Style the header cells for days */
+th.header-cell {
+  background-color: #2196F3; /* Blue */
+  color: white;
+  font-weight: bold;
+}
+
+/* Add background color to the gap cell header */
+th.header-cell.gap-cell {
+ 
+  color: #333;
+}
+
+
+
+/* Style the cells for the gap */
+td.cell.gap-cell {
+  
+  color: #333;
+  font-weight: bold;
+}
+
+/* Add a bottom border to separate the time slots */
+td.time-slot {
+  border-bottom: 2px solid #ccc;
+}
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .calendar-table th,
+  .calendar-table td {
+    padding: 8px;
+  }
+  
+  .calendar-table th {
+    font-size: 14px;
+  }
+  
+  .calendar-table td {
+    font-size: 12px;
+  }
+}
+
+
+  /* Add styles for the green cells */
+.green-cell {
+  background-color: rgb(30, 197, 130); /* Dark green */
+  color: white;
+  font-weight: 400;
+}
+
+.red-cell {
+  color: rgb(244, 6, 6) !important;
+  font-weight: 400;
+}
+
+/* حاوية الفلاتر */
+.filters {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 16px;
+}
+
+/* ليبل */
+.filters label {
+  font-weight: bold;
+  color: #333;
+}
+
+/* select عام */
+.filters select {
+  padding: 6px 12px;
+  border: 2px solid #2196F3;
+  /* نفس لون الهيدر */
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* تأثير hover */
+.filters select:hover {
+  background-color: #e3f2fd;
+  /* أزرق فاتح */
+  border-color: #1769aa;
+}
+
+/* لما يكون disabled */
+.filters select:disabled {
+  background-color: #eee;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* خيارات القائمة */
+.filters select option {
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.no-salle-message {
+  
+  
+  font-size: 18px;
+  text-align: center;
+  color: #f30b0b;
+  /* Couleur du texte */
+  background-color: #f5f5f5;
+  /* Fond doux */
+  border-radius: 8px;
+  /* Coins arrondis pour un aspect plus moderne */
+ 
+  /* Un peu de padding pour de l'espace autour du texte */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  /* Légère ombre pour l'effet visuel */
+}
+
+
+/* Animation d'apparition */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Container */
+.calendar-container {
+  font-family: Arial, sans-serif;
+  margin-top: -1%;
+  animation: fadeSlide 0.5s ease-in-out;
+}
+
+/* Table */
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid #ccc;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  /* ✅ effet 3D doux */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.calendar-table th,
+.calendar-table td {
+  padding: 7px;
+  text-align: center;
+  border: 1px solid #ccc;
+  min-width: 50px;
+  transition: all 0.25s ease;
+  /* ✅ animation légère */
+}
+
+/* Header */
+.calendar-table th {
+  background: linear-gradient(to bottom, #2196F3, #1878c7);
+  /* ✅ 3D léger */
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Time Slot */
+.time-slot {
+  background: linear-gradient(to bottom, #1e8ee9, #156cb3);
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* lignes alternées */
+.calendar-table tbody tr:nth-child(even) {
+  background-color: #f5f6f7;
+}
+
+/* cellule normale */
+.cell {
+  font-weight: 700;
+  font-size: 18px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* ✅ Hover avec effet 3D */
+.cell:hover {
+  background-color: #22a3ffbb;
+  color: #fff;
+  transform: scale(1.03);
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* cell verte - version 3D */
+.green-cell {
+  background-color: rgb(45, 223, 152);
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    /* lumière haute */
+    0 3px 6px rgba(0, 0, 0, 0.25);
+  /* ombre externe */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.green-cell:hover {
+  transform: translateY(-2px);
+  /* effet relief */
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.35),
+    0 6px 10px rgba(0, 0, 0, 0.35);
+  /* ombre renforcée */
+}
+
+/* cell rouge - avec 3D aussi */
+.red-cell {
+  background-color: #ffcfcf;
+  color: rgb(244, 6, 6) !important;
+  font-weight: 700;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    0 3px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.red-cell:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.45),
+    0 6px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* gap-cell en relief aussi si tu veux */
+.gap-cell {
+  background-color: #fac479da;
+  color: #333;
+  font-weight: bold;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.35),
+    0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Filters */
+.filters {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 16px;
+}
+
+.filters select {
+  padding: 6px 12px;
+  border: 2px solid #2196F3;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filters select:hover {
+  background-color: #e3f2fd;
+  border-color: #1769aa;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+
+  .calendar-table th,
+  .calendar-table td {
+    padding: 6px;
+  }
+
+  .calendar-table th {
+    font-size: 14px;
+  }
+
+  .calendar-table td {
+    font-size: 12px;
+  }
+}
+
+.calendar-wrapper.disabled {
+  pointer-events: none;
+  /* empêche le clic */
+  opacity: 0.4;
+  /* grisé */
+  filter: grayscale(80%);
+  /* gris plus visible */
+}

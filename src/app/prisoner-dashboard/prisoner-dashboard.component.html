@@ -1,0 +1,110 @@
+<div class="dashboard-container" dir="rtl">
+     <!-- <div class="header">
+        <button *ngIf="levelStack.length > 0" class="back-btn" (click)="goBack()">
+            <span class="material-icons">arrow_back</span> رجوع
+        </button>
+        <div class="title-wrapper">
+            <i class="material-icons title-icon">security</i>
+            <span class="title">{{ title }}</span>
+            <span class="badge-important"> المجموع {{items?.length}} </span>
+        </div>
+    </div>  -->
+<!-- Barre de navigation -->
+<!-- 🔹 شريط التنقل (من اليمين إلى اليسار) -->
+<div class="nav-bar" dir="rtl">
+
+  
+  <!-- 🔹 Wilaya sélectionnée -->
+  <span
+    class="nav-item"
+    *ngIf="selectedRegionData?.name"
+    (click)="loadPrisons(selectedRegionData.id)"
+  >
+    ولاية {{ selectedRegionData.name }}
+  </span>
+
+  <!-- Séparateur si on a des niveaux -->
+  <span
+    *ngIf="selectedRegionData?.name && levelStack.length > 0"
+    class="arrow"
+  >
+    ›
+  </span>
+
+  <!-- 🔹 Niveaux (prison → centre → complexe → pavillon → chambre) -->
+<span *ngFor="let lvl of levelStack; let i = index" class="nav-item" (click)="enterLevel(lvl)">
+  {{
+  lvl.level === 'prison' && lvl.type === 'centre'
+  ? 'مركز إصلاح الأطفال الجانحين'
+  : levelLabels[lvl.level]
+  }}
+  {{ lvl.name }}
+  <span *ngIf="i < levelStack.length - 1" class="arrow"> › </span>
+</span>
+
+<!-- Champ de date -->
+<input type="date" [(ngModel)]="selectedDate" class="date-input" (change)="onDateChange()" />
+
+</div>
+<br>
+
+ 
+
+
+<!-- Liste d'éléments -->
+ 
+
+    <div class="card-grid">
+      
+        <div class="card-item" [ngClass]="[item.level, item.single ? 'single' : '']" *ngFor="let item of items"
+             [@fadeSlide]>
+            <div class="icon" (click)="enterLevel(item)" >
+            <img *ngIf="item.level === 'prison' && item.type === 'prison'" src="assets/prison_icon3.png" alt="Prison" style="width: 80px;" />
+              <img *ngIf="item.level === 'prison' && item.type === 'centre'" src="assets/centre.png" alt="Prison"
+                style="width: 80px;" />
+            <img *ngIf="item.level === 'centre'" src="assets/prison-icon.png" alt="Centre" style="width: 80px;" />
+            
+            <img *ngIf="item.level === 'complexe'" src="assets/prison_icon2.png" alt="Complexe" style="width: 80px;" />
+            
+            <img *ngIf="item.level === 'pavillon'" src="assets/alarm.png" alt="Pavillon" style="width: 80px;" />
+            
+            <img *ngIf="item.level === 'chambre'" src="assets/cellule.png" alt="Chambre" style="width: 80px;" />
+
+            </div>
+            <div class="name">
+              <span [ngClass]="{
+                  'prefix-prison': item.type === 'prison',
+                  'prefix-centre': item.type === 'centre'
+                }">
+               
+                {{
+                item.level === 'prison'  ? 'سجن ' :
+                item.level === 'prison' && item.type === 'centre' ? 'مركز إصلاح الأطفال الجانحين ' :
+                item.level === 'centre' ? 'مركز ' :
+                item.level === 'complexe' ? 'مجمع ' :
+                item.level === 'pavillon' ? 'جناح ' :
+                'غرفة '
+                }}
+              </span>
+
+                <span class="value" style="color: rgb(90, 90, 90);">{{ item.name }}</span>
+            </div>
+            <div class="total">
+              حساب الأمس: <span class="animated-number">{{ item.compteAujourdhui || 0 }}</span>
+            </div>
+            <div class="total">
+              الدخلون: <span class="animated-number">{{ item.compteAujourdhui || 0}}</span>
+            </div>
+            <div class="total">
+              الخارجون: <span class="animated-number">{{ item.compteAujourdhui || 0 }}</span>
+            </div>
+            <div class="total">
+                حساب اليوم: <span class="animated-number">{{ item.compteAujourdhui || 0 }}</span>
+            </div>
+
+              <div *ngIf="item.level === 'prison'"  class="total">
+                المستشفيات  : <span class="animated-number">{{ item.compteHospitalises || 0 }}</span>
+              </div>
+        </div>
+    </div>
+</div>

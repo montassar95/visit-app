@@ -1,0 +1,228 @@
+<div class="title-wrapper">
+  <i class="material-icons" style="color:#1877f2; margin-left: 8px;">security</i>
+  <span class="title">{{ title }}</span>
+  <span class="badge" style=" margin-right: 8px;">مهم</span>
+</div>
+
+
+<app-prisoner-management-room-select *ngIf="type !=4 else visite" (formSubmitted)="onDateIntervalFormSubmit($event)"></app-prisoner-management-room-select>
+<ng-template #visite>
+    <app-prisoner-management-room-select (formSubmitted)="onDateVisiteSubmit($event)"></app-prisoner-management-room-select>
+</ng-template>
+<br>
+
+
+
+
+
+<div *ngIf="isLoading" style="margin-right: 45%;">
+    <mat-spinner></mat-spinner>
+</div>
+<div *ngIf="hasError" ngIfType="3">
+    <p>هناك خطأ من الخادم! لايمكن إظهار النتائج</p>
+</div>
+<div class="total-badge-container">
+  <span class="total-badge">
+    المجموع : <span *ngIf="filteredCount > 0 && filteredCount !== dataSource?.data?.length " > {{ filteredCount }} / </span>   {{ dataSource?.data?.length || 0 }}
+  </span>
+</div>
+ 
+ 
+
+<section class="container">
+  <!-- Recherche texte -->
+  <div style="text-align: center; margin-bottom: 10px;">
+    <mat-form-field appearance="fill">
+      <mat-label>بحث</mat-label>
+      <input matInput placeholder="عدد المذكرة أو إسم السجين أو عدد الإيقاف" [(ngModel)]="searchText"
+        (input)="applyFilters()">
+    </mat-form-field>
+  </div>
+  
+  <!-- Filtres complexe/pavillon/chambre -->
+  <div class="filters-container" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 15px;">
+    <mat-form-field appearance="fill">
+      <mat-label>المجمع</mat-label>
+      <input matInput placeholder="إسم المجمع" [(ngModel)]="filterComplexe" (input)="applyFilters()" />
+    </mat-form-field>
+  
+    <mat-form-field appearance="fill">
+      <mat-label>الجناح</mat-label>
+      <input matInput placeholder="إسم الجناح" [(ngModel)]="filterPavillon" (input)="applyFilters()" />
+    </mat-form-field>
+  
+    <mat-form-field appearance="fill">
+      <mat-label>الغرفة</mat-label>
+      <input matInput placeholder="إسم الغرفة" [(ngModel)]="filterChambre" (input)="applyFilters()" />
+    </mat-form-field>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+    <!-- ID Column -->
+    <ng-container matColumnDef="idPrisoner">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">عدد المذكرة</th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+        {{ element.idPrisoner }}
+      </td>
+    </ng-container>
+
+    <!-- Num Detention -->
+     <ng-container matColumnDef="numDetention">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">عـدد الإيقافات</th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+        {{ element.numDetention }}
+      </td>
+    </ng-container>
+
+    <!-- Full Name -->
+    <ng-container matColumnDef="fullName">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">الإسم الرباعي</th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+        {{ element.firstName + ' ' + element.fatherName + ' ' + element.grandFatherName + ' ' + element.lastName }}
+      </td>
+    </ng-container>
+
+    <!-- Nationality -->
+    <ng-container matColumnDef="nationalite">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">الجنسية</th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+        {{ element.nationalite }}
+      </td>
+    </ng-container>
+
+    <!-- Residence -->
+    <ng-container matColumnDef="codeResidance">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">عدد الإيقاف</th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+        {{ element.anneeResidance + ' / ' + element.codeResidance }}
+      </td>
+    </ng-container>
+
+    <!-- Event Date -->
+    <!-- <ng-container matColumnDef="eventDate">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">بتاريخ</th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+        {{ element.eventDate }}
+      </td>
+    </ng-container> -->
+
+    <!-- Situation -->
+    <ng-container matColumnDef="situation">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">الوضعية</th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+      <span *ngIf="prefixSituation"> {{ prefixSituation + ' ' + (element?.situation ? element.situation : '') }} </span>
+      <span *ngIf="!prefixSituation" class="badge" [ngClass]="element?.nombreMutation === '0' ? 'badge-warning' : 'badge-success'">
+    {{ element?.nombreMutation === '0' ? 'دخول جدد' : 'قدم من ' + element?.prisonOrig }}
+
+      </span>
+
+
+
+      </td>
+    </ng-container>
+
+    <!-- Motif Liberation -->
+    <!-- <ng-container matColumnDef="motifLiberation">
+      <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">سبب الإفراج</th>
+      <td mat-cell *matCellDef="let element" style="text-align: center;">
+        {{ element.motifLiberation || '-' }}
+      </td>
+    </ng-container> -->
+<!-- Date Liberation -->
+<ng-container matColumnDef="lieuAffectationComplet">
+  <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">
+    الغرفة
+  </th>
+  <td mat-cell *matCellDef="let element">
+
+    <div class="badge-flow-container">
+
+      <!-- Si affecté -->
+      <ng-container
+        *ngIf="element.prisonNom || element.centreNom || element.complexeNom || element.pavillonNom || element.chambreNom; else notAssigned">
+
+        <!--  <div class="badge-pill" *ngIf="element.prisonNom">السجن: <strong>{{ element.prisonNom }}</strong></div>
+        <div class="badge-arrow" *ngIf="element.centreNom">➡</div> -->
+
+        <div class="badge-pill" *ngIf="element.centreNom">المركز: <strong>{{ element.centreNom }}</strong></div>
+        <div class="badge-arrow" *ngIf="element.complexeNom">➡</div> 
+
+        <div class="badge-pill" *ngIf="element.complexeNom">المجمع: <strong>{{ element.complexeNom }}</strong></div>
+        <div class="badge-arrow" *ngIf="element.pavillonNom">➡</div>
+
+        <div class="badge-pill" *ngIf="element.pavillonNom">الجناح: <strong>{{ element.pavillonNom }}</strong></div>
+        <div class="badge-arrow" *ngIf="element.chambreNom">➡</div>
+
+        <div class="badge-pill final-badge" *ngIf="element.chambreNom" (click)="navigateToVisitorsAssign(element)">
+          الغرفة: <strong>{{ element.chambreNom }}</strong>
+        </div>
+
+
+<ng-container *ngIf="!element.endDate; else ended">
+  <!-- Affectation ouverte -->
+  <span class="badge badge-open">
+    <mat-icon class="icon-open" aria-hidden="false" aria-label="Résident">lock</mat-icon>
+    مقيم
+  </span>
+</ng-container>
+
+<ng-template #ended>
+  <!-- Affectation fermée -->
+  <span class="badge badge-closed">
+    <mat-icon class="icon-closed" aria-hidden="false" aria-label="Non résident">lock_open</mat-icon>
+    غير مقيم
+  </span>
+</ng-template>
+
+
+
+
+      </ng-container>
+
+      <!-- Si non affecté -->
+      <ng-template #notAssigned>
+        <div class="badge-pill not-assigned" (click)="navigateToVisitorsAssign(element)">
+          لم يتم التوزيع بعد
+        </div>
+      </ng-template>
+
+    </div>
+
+  </td>
+</ng-container>
+
+
+
+
+
+
+    <!-- Date Liberation -->
+    <!-- <ng-container matColumnDef="assignRoom">
+        <th mat-header-cell *matHeaderCellDef style="font-weight: bold; text-align: center;">
+            توزيع
+        </th>
+        <td mat-cell *matCellDef="let element" style="text-align: center;">
+            <button mat-icon-button color="primary"  (click)="navigateToVisitorsAssign(element)">
+        🏠
+            </button>
+        </td>
+    </ng-container> -->
+
+    <!-- Header Row -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+    <!-- Data Row avec couleur conditionnelle -->
+<tr mat-row *matRowDef="let row; columns: displayedColumns;" [ngClass]="{
+      'liberated-row': row?.statutFermer === 'L',
+      'mutation-row': row?.statutFermer === 'F',
+      'resident-row': row?.statutFermer === 'O',
+       'row-highlight': row?.highlight
+    }">
+</tr>
+
+
+  </table>
+
+  <mat-paginator class="paginator" [pageSizeOptions]="[10, 15, 20]" showFirstLastButtons></mat-paginator>
+</section>
